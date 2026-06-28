@@ -1,44 +1,44 @@
 /* ==========================================================================
-   SECTION QUI SUIS-JE : FULL WINDOW (100vh) & RESPONSIVE
+   MOBILE FIRST - BASE STYLES (Mobile par défaut)
    ========================================================================== */
 
-/* Conteneur principal calé à 100vh */
+/* ==========================================================================
+   SECTION QUI SUIS-JE : MOBILE FIRST
+   ========================================================================== */
+
 .about-container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 4rem 1rem;
-
-  /* Force la section à prendre exactement toute la hauteur de l'écran */
-  min-height: 80vh;
-
-  /* Centre verticalement tout le contenu à l'intérieur des 100vh */
+  padding: 2rem 1rem;
+  min-height: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 }
 
-/* Même style exact que la section compétences pour le H2 */
 .about-container h2 {
   text-align: center;
-  font-size: 2.5rem;
-  margin-bottom: 4rem; /* Un peu plus d'espace sous le titre */
+  font-size: 1.75rem;
+  margin-bottom: 2rem;
   color: var(--titre1);
-}
-
-/* Flexbox pour aligner le texte et l'image sur la même ligne (Desktop) */
-.container-about {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4rem;
   width: 100%;
 }
 
-/* Le bloc de texte descriptif */
+/* Mobile : Stack vertical - Image en haut, texte en bas */
+.container-about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
 .propos {
-  flex: 1; /* Prend tout l'espace disponible à gauche */
+  width: 100%;
+  order: 2; /* Le texte vient après l'image */
 }
 
 .propos p {
@@ -46,82 +46,66 @@
   line-height: 1.7;
   color: var(--texte);
   margin: 0;
-  text-align: justify; /* Aligne proprement le texte à gauche et à droite */
+  text-align: left; /* Plus lisible sur petit écran */
 }
 
-/* Style de ta photo de profil */
+/* Photo de profil mobile : taille réduite */
 .profile-pic {
-  width: 350px; /* Taille contrôlée sur Desktop */
-  height: 350px;
+  width: 180px;
+  height: 180px;
   object-fit: cover;
   border-radius: 50%;
+  order: 1; /* L'image vient en premier */
+  flex-shrink: 0;
 }
 
-/* 🛠️ AJUSTEMENT DU DÉCALAGE POUR TOUTES LES SECTIONS À ANCRE */
-
+/* Scroll margin pour l'ancrage */
 #qui-suis-je,
 #mes-competences {
-  scroll-margin-top: 90px; 
+  scroll-margin-top: 90px;
 }
-
-
 
 /* ==========================================================================
-   SECTION COMPÉTENCES COMPLETES : STYLE ACCORDÉON
+   SECTION COMPÉTENCES : MOBILE FIRST
    ========================================================================== */
-.skills-container:target {
-  /* On recalcule la hauteur de mise au focus pour s'assurer qu'elle s'ajuste 
-     parfaitement avec la nav sans déborder en bas de l'écran */
-  height: calc(100vh - 90px); 
-  min-height: calc(100vh - 90px);
-}
 
-/* Conteneur principal de la section */
 .skills-container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 4rem 1rem;
-
-  /* Préparation pour la transition de hauteur */
+  padding: 2rem 1rem;
   min-height: auto;
-  transition:
-    min-height 0.5s ease,
-    height 0.5s ease;
+  transition: min-height 0.5s ease, height 0.5s ease;
 }
 
-/* 🎯 QUAND ON CLIQUE SUR LE LIEN D'ANCRE NAV (Focus 80vh) */
 .skills-container:target {
-  height: 80vh; /* Prend exactement 80% de la hauteur de l'écran */
-  min-height: 80vh;
-  overflow-y: auto; /* Si un accordéon trop grand est ouvert, on peut scroller juste DANS la section */
+  height: auto;
+  min-height: auto;
+  overflow-y: auto;
   scroll-behavior: smooth;
 }
 
-/* Titre principal de la section H2 */
 .skills-container h2 {
   text-align: center;
-  font-size: var(--fs-h2);
+  font-size: 1.75rem;
   font-weight: 700;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
   color: var(--titre1);
 }
 
-/* Conteneur global de l'accordéon */
+/* Accordéon */
 .accordion {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
   width: 100%;
 }
 
-/* Élément de l'accordéon (l'enveloppe de chaque catégorie) */
 .accordion-item {
   width: 100%;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Le bouton-titre cliquable (H3) */
 .accordion-header {
   width: 100%;
   background: none;
@@ -130,14 +114,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem 0.5rem;
+  padding: 1rem 0.5rem;
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
 
-/* Style des H3 spécifiques à l'intérieur du bouton */
 .accordion-header h3 {
-  font-size: var(--fs-h3);
+  font-size: 1.1rem;
   color: var(--texte);
   margin: 0;
   text-align: left;
@@ -146,91 +129,76 @@
   transition: color 0.3s ease;
 }
 
-/* Changement de couleur du titre au survol du bouton */
 .accordion-header:hover h3 {
   color: var(--titre1);
 }
 
-/* La petite flèche animée à droite de chaque catégorie */
 .accordion-header .icon {
-  width: 14px;
-  height: 14px;
-  border-right: 3px solid var(--titre1);
-  border-bottom: 3px solid var(--titre1);
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--titre1);
+  border-bottom: 2px solid var(--titre1);
   transform: rotate(45deg);
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  margin-right: 1rem;
+  margin-right: 0.75rem;
+  flex-shrink: 0;
 }
 
-/* Rotation de la flèche vers le haut quand la catégorie est active (ouverte) */
 .accordion-item.active .accordion-header .icon {
   transform: rotate(-135deg);
 }
 
-/* Enveloppe du contenu (Caché par défaut) */
 .accordion-content {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Déploiement automatique dès que la classe .active est ajoutée par le JS */
 .accordion-item.active .accordion-content {
-  max-height: 1200px; /* Hauteur maximale sécurisée pour laisser respirer la grille ouverte */
+  max-height: 1500px;
 }
 
-/* ==========================================================================
-   LA GRILLE DES CARTES (À l'intérieur de l'accordéon)
-   ========================================================================== */
-
-/* Grille principale : 3 cartes par ligne sur ordinateur */
+/* Grille des cartes - 1 colonne sur mobile */
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-  padding: 2rem 0.5rem 3rem 0.5rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 0.5rem 2rem 0.5rem;
   width: 100%;
 }
 
-/* Ton style de carte rectangle d'origine préservé */
 .barre {
   width: 100%;
   background-color: var(--section2);
   color: var(--texte);
-  padding: 30px 20px;
-  border-radius: 1.2rem;
+  padding: 20px;
+  border-radius: 1rem;
   border-top: var(--titre1) solid 1px;
   border-bottom: var(--titre1) solid 1px;
-  transition:
-    transform 0.4s ease,
-    box-shadow 0.4s ease;
-
-  /* Alignement intérieur : Image en haut, texte centré en dessous */
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.2rem;
+  gap: 1rem;
 }
 
-/* Effet de lévitation au survol */
 .barre:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   box-shadow: 0 10px 20px rgba(0, 212, 255, 0.12);
 }
 
-/* Style des icônes SVG des langages */
 .skill-icon {
+  width: 60px;
+  height: 60px;
   object-fit: contain;
   transition: transform 0.3s ease;
 }
 
-/* Léger zoom de l'icône au survol pour donner de la vie */
 .barre:hover .skill-icon {
-  transform: scale(1.05);
+  transform: scale(1.08);
 }
 
-/* Style des noms de langages (H4) */
 .barre h4 {
   margin: 0;
   font-size: var(--fs-h4);
@@ -239,35 +207,33 @@
 }
 
 /* ==========================================================================
-   SECTION MES PROJETS : DOUBLE TIMELINE SANS CARTES
+   SECTION MES PROJETS : MOBILE FIRST
    ========================================================================== */
 
 .projects-section {
   width: 100%;
-  max-width: 1200px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 4rem 1rem;
+  padding: 2rem 1rem;
   scroll-margin-top: 90px;
 }
 
-/* Style uniforme pour le H2 */
 .projects-section h2 {
   text-align: center;
-  font-size: var(--fs-h2);
+  font-size: 1.75rem;
   font-weight: 700;
-  margin-bottom: 4rem;
+  margin-bottom: 2rem;
   color: var(--titre1);
 }
 
-/* Conteneur principal (2 colonnes sur Desktop) */
+/* Mobile : 1 colonne */
 .projects-container {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 4rem;
+  grid-template-columns: 1fr;
+  gap: 2rem;
   width: 100%;
 }
 
-/* Structure de la liste de la timeline */
 .timeline-list {
   list-style: none;
   position: relative;
@@ -275,10 +241,9 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 3rem; /* Espace vertical entre deux projets d'une même colonne */
+  gap: 2.5rem;
 }
 
-/* Ton dégradé de ligne verticale d'origine */
 .timeline-list::before {
   content: "";
   position: absolute;
@@ -290,18 +255,16 @@
   margin-left: 0.45rem;
 }
 
-/* L'élément de la liste (le point d'ancrage de la carte) */
 .timeline-item {
   position: relative;
-  padding-left: 3rem; /* Décale pour laisser la place au point turquoise */
+  padding-left: 2.5rem;
 }
 
-/* Ton point turquoise d'origine */
 .timeline-item::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.5rem; /* Aligné verticalement avec la date du projet */
+  top: 0.5rem;
   width: 1rem;
   height: 1rem;
   background: #00bfff;
@@ -310,24 +273,18 @@
   box-shadow: 0 0 10px rgba(0, 191, 255, 0.6);
 }
 
-/* ==========================================================================
-   STYLE DES CONTENUS DES PROJETS (SANS BLOC CARTE)
-   ========================================================================== */
-
 .project-card {
-  background: transparent; /* Suppression du fond */
-  border-left: none;        /* Suppression de la bordure gauche */
-  border-radius: 0;         /* Suppression des arrondis */
-  padding: 0;               /* Plus besoin de marge interne */
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   transition: transform 0.4s ease;
 }
 
-/* Léger effet de lévitation au survol du contenu complet */
 .project-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
 }
 
-/* Date du projet */
 .project-date {
   font-size: var(--fs-small);
   color: var(--titre1);
@@ -336,116 +293,77 @@
   margin-bottom: 0.5rem;
 }
 
-/* Titre du projet */
 .project-card h3 {
   color: #ffffff;
-  font-size: var(--fs-h3);
+  font-size: 1.15rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
   text-align: left;
 }
 
-/* Technos utilisées */
 .project-card h4 {
   color: var(--titre1);
   font-size: var(--fs-h4);
   font-weight: 600;
-  margin: 0 0 1rem 0;
+  margin: 0 0 0.75rem 0;
 }
 
-/* Description Lorem */
 .project-card p {
   font-size: var(--fs-body);
   line-height: 1.7;
   color: var(--texte);
   margin: 0;
-  text-align: justify;
-}
-
-
-/* ==========================================================================
-   RESPONSIVE DESIGN (S'adapte aux tablettes et mobiles)
-   ========================================================================== */
-
-/* 💻 TABLETTES (Écrans inférieurs à 1024px) */
-@media (max-width: 1024px) {
-  .projects-container {
-    gap: 3rem; /* On resserre l'espace entre les deux colonnes */
-  }
-}
-
-/* 📱 MOBILES (Écrans inférieurs à 767px) */
-@media (max-width: 767px) {
-  .projects-section {
-    padding: 2rem 1rem;
-  }
-
-  .projects-section h2 {
-    font-size: 2rem;
-    margin-bottom: 2.5rem;
-  }
-
-  /* Sur mobile, on repasse sur 1 seule colonne de lecture */
-  .projects-container {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
+  text-align: left;
 }
 
 /* ==========================================================================
-   SECTION GALERIE : CONFIGURATION FOCUS (80vh) & IMAGES COMPACTES
+   SECTION GALERIE : MOBILE FIRST
    ========================================================================== */
 
 .gallery-section {
   width: 100%;
-  max-width: 1200px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 3rem 1rem;
+  padding: 2rem 1rem;
   scroll-margin-top: 90px;
-  
-  /* Préparation pour la transition de hauteur */
   min-height: auto;
   transition: min-height 0.5s ease, height 0.5s ease;
 }
 
-/* 🎯 QUAND ON CLIQUE SUR LE LIEN "GALERIE" DANS LA NAV */
 .gallery-section:target {
-  height: calc(100vh - 90px);     /* Aligné sur les 80vh restants sous la nav */
-  min-height: calc(100vh - 90px);
-  overflow-y: auto;                 /* Permet de scroller proprement à l'intérieur si besoin */
+  height: auto;
+  min-height: auto;
+  overflow-y: auto;
   scroll-behavior: smooth;
 }
 
-/* Alignement du titre H2 */
 .gallery-section h2 {
   text-align: center;
-  font-size: var(--fs-h2);
+  font-size: 1.75rem;
   font-weight: 700;
-  margin-bottom: 2.5rem; /* Réduit pour gagner de la place verticalement */
+  margin-bottom: 1.5rem;
   color: var(--titre1);
 }
 
-/* Grille principale : 3 colonnes sur PC */
+/* Grille - 1 colonne sur mobile */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem; /* Un peu plus serré pour optimiser l'espace visuel */
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
   width: 100%;
 }
 
-/* Le conteneur d'image (figure) - Hauteur réduite pour tout voir d'un coup */
 .photo-cv {
   position: relative;
   margin: 0;
   padding: 0;
   overflow: hidden;
   border-radius: 1rem;
-  height: 200px; /* 💡 Hauteur max réduite à 160px pour un effet mosaïque compact */
+  height: 200px;
   border-top: var(--titre1) solid 1px;
   border-bottom: var(--titre1) solid 1px;
 }
 
-/* Style de l'image interne */
 .photo-cv img {
   width: 100%;
   height: 100%;
@@ -453,12 +371,10 @@
   transition: transform 0.4s ease;
 }
 
-/* Effet de zoom au survol */
 .photo-cv:hover img {
   transform: scale(1.05);
 }
 
-/* Ton effet de légende qui remonte du bas */
 .photo-cv figcaption {
   position: absolute;
   bottom: 0;
@@ -466,7 +382,7 @@
   right: 0;
   background: linear-gradient(transparent 0%, rgba(0, 191, 255, 0.95) 40%);
   color: white;
-  padding: 1.5rem 1rem 1rem; /* Padding un poil réduit pour les petites cartes */
+  padding: 1.2rem 0.75rem 0.75rem;
   font-size: var(--fs-body);
   font-weight: 500;
   text-align: center;
@@ -474,60 +390,18 @@
   transition: transform 0.4s ease;
 }
 
-/* Fait remonter la légende au survol */
 .photo-cv:hover figcaption {
   transform: translateY(0);
 }
 
-
 /* ==========================================================================
-   RESPONSIVE DESIGN (Tablette et Mobile)
+   FOOTER - MOBILE FIRST
    ========================================================================== */
 
-/* 💻 TABLETTES (Écrans inférieurs à 1024px) */
-@media (max-width: 1024px) {
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
-    gap: 1.2rem;
-  }
-  
-  .photo-cv {
-    height: 150px;
-  }
-}
-
-/* 📱 MOBILES (Écrans inférieurs à 767px) */
-@media (max-width: 767px) {
-  .gallery-section {
-    padding: 2rem 1rem;
-  }
-
-  /* Désactivation du mode 80vh strict sur mobile pour éviter que l'écran soit trop écrasé */
-  .gallery-section:target {
-    height: auto;
-    min-height: auto;
-  }
-
-  .gallery-section h2 {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-  }
-
-  .gallery-grid {
-    grid-template-columns: 1fr; /* 1 seule colonne pour le scroll fluide au doigt */
-    gap: 1.2rem;
-  }
-
-  .photo-cv {
-    height: 180px; /* On redonne un peu de hauteur sur mobile pour la lisibilité */
-  }
-}
-
-/* ======== FOOTER ======== */
 #foot {
   background: var(--section2);
   color: white;
-  padding: 2rem;
+  padding: 1.5rem 1rem;
   text-align: center;
   position: relative;
 }
@@ -544,119 +418,896 @@
 
 .nav-footer {
   display: flex;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
   justify-content: center;
   align-items: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
-/* ======== RESPONSIVE TABLETTE ======== */
+/* ==========================================================================
+   MEDIA QUERIES - TABLETTE (768px et plus)
+   ========================================================================== */
+
 @media (min-width: 768px) {
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-  }
-  .galery {
-    grid-template-columns: repeat(2, 1fr);
+  /* ===== SECTION QUI SUIS-JE ===== */
+  .about-container {
+    padding: 3rem 1.5rem;
+    min-height: 70vh;
   }
 
-  .container {
-    grid-template-columns: repeat(
-      2,
-      1fr
-    ); /* Met "À propos" et "Données" côte à côte */
+  .about-container h2 {
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
   }
-}
 
-/* ======== RESPONSIVE DESKTOP (Modifié & Optimisé) ======== */
-@media (min-width: 1024px) {
+  /* Tablette : layout horizontal */
   .container-about {
-    gap: 10rem;
-    width: 1000px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    width: 100%;
+  }
+
+  .propos {
+    flex: 1;
+    order: 0;
+  }
+
+  .propos p {
+    text-align: justify;
   }
 
   .profile-pic {
-    width: 280px;
-    height: 280px;
-    object-fit: cover;
-    border-radius: 50%;
+    width: 250px;
+    height: 250px;
+    order: 0;
+    flex-shrink: 0;
   }
 
-  /* Conteneur "À propos" plus large et propre */
-  .container {
-    grid-template-columns: 1.2fr 0.8fr; /* Texte à gauche plus large, carte à droite */
-    gap: 5rem;
-    text-align: left;
-    padding: 20px;
-  }
+  /* ===== SECTION COMPÉTENCES ===== */
   .skills-container {
-    padding: 2rem 1rem;
+    padding: 3rem 1.5rem;
+  }
+
+  .skills-container:target {
+    height: calc(100vh - 90px);
+    min-height: calc(100vh - 90px);
+    overflow-y: auto;
   }
 
   .skills-container h2 {
-    font-size: var(--fs-h2);
-    font-weight: 700;
-    margin-bottom: 2rem;
+    font-size: 2.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .accordion {
+    gap: 1.2rem;
   }
 
   .accordion-header h3 {
     font-size: var(--fs-h3);
-    font-weight: 700;
   }
 
+  /* Grille : 2 colonnes sur tablette */
   .cards {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.2rem;
-    padding-bottom: 2rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem;
+    padding: 1.5rem 0.5rem 2.5rem 0.5rem;
   }
 
   .barre {
-    padding: 20px; /* Moins de vide interne sur mobile pour économiser l'écran */
+    padding: 25px;
   }
 
-  .cards-form {
+  .skill-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  /* ===== SECTION PROJETS ===== */
+  .projects-section {
+    padding: 3rem 1.5rem;
+  }
+
+  .projects-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+  }
+
+  /* Tablette : 2 colonnes */
+  .projects-container {
     grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
   }
 
-  /* Galerie sur 3 colonnes */
-  .galery {
-    grid-template-columns: repeat(3, 1fr);
+  /* ===== SECTION GALERIE ===== */
+  .gallery-section {
+    padding: 3rem 1.5rem;
   }
 
-  /* ==========================================================================
-   RESPONSIVE DESIGN (Tablette et Mobile)
+  .gallery-section:target {
+    height: calc(100vh - 90px);
+    min-height: calc(100vh - 90px);
+  }
+
+  .gallery-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Grille : 2 colonnes sur tablette */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .photo-cv {
+    height: 220px;
+  }
+
+  /* ===== FOOTER ===== */
+  #foot {
+    padding: 2rem 1.5rem;
+  }
+
+  .nav-footer {
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES - DESKTOP (1024px et plus)
    ========================================================================== */
 
-  /* 📱 MOBILES (Écrans de moins de 767px) */
-  @media (max-width: 767px) {
-    .about-container {
-      /* Sur mobile, le 100vh peut couper le texte s'il y en a trop. 
-       On passe en "auto" pour éviter les bugs d'affichage tout en gardant du padding */
-      min-height: auto;
-      padding: 4rem 1rem;
-    }
+@media (min-width: 1024px) {
+  /* ===== SECTION QUI SUIS-JE ===== */
+  .about-container {
+    max-width: 1200px;
+    padding: 4rem 2rem;
+    min-height: 80vh;
+  }
 
-    .about-container h2 {
-      font-size: var(--fs-h2);
-      font-weight: 700;
-      margin-bottom: 2.5rem;
-    }
+  .about-container h2 {
+    font-size: 2.5rem;
+    margin-bottom: 4rem;
+  }
 
-    /* On passe le texte et l'image l'un en dessous de l'autre */
-    .container-about {
-      flex-direction: column-reverse; /* Met l'image en haut et le texte en bas sur smartphone */
-      gap: 2rem;
-    }
+  .container-about {
+    gap: 4rem;
+    width: 100%;
+  }
 
-    .propos p {
-      font-size: var(--fs-body);
-      line-height: 1.7;
-      text-align: left; /* Plus lisible sur petit écran */
-    }
+  .profile-pic {
+    width: 350px;
+    height: 350px;
+  }
 
-    .profile-pic {
-      width: 220px;
-      height: 220px;
+  /* ===== SECTION COMPÉTENCES ===== */
+  .skills-container {
+    max-width: 1200px;
+    padding: 4rem 2rem;
+  }
+
+  .skills-container:target {
+    height: calc(100vh - 90px);
+    min-height: calc(100vh - 90px);
+  }
+
+  .skills-container h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .accordion-header h3 {
+    font-size: var(--fs-h3);
+  }
+
+  /* Grille : 3 colonnes sur desktop */
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 2rem 0.5rem 3rem 0.5rem;
+  }
+
+  .barre {
+    padding: 30px 20px;
+  }
+
+  .skill-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  /* ===== SECTION PROJETS ===== */
+  .projects-section {
+    max-width: 1200px;
+    padding: 4rem 2rem;
+  }
+
+  .projects-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .projects-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem;
+  }
+
+  .timeline-list {
+    gap: 3rem;
+  }
+
+  .timeline-item {
+    padding-left: 3rem;
+  }
+
+  /* ===== SECTION GALERIE ===== */
+  .gallery-section {
+    max-width: 1200px;
+    padding: 4rem 2rem;
+  }
+
+  .gallery-section:target {
+    height: calc(100vh - 90px);
+    min-height: calc(100vh - 90px);
+  }
+
+  .gallery-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  /* Grille : 3 colonnes sur desktop */
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .photo-cv {
+    height: 250px;
+  }
+
+  /* ===== FOOTER ===== */
+  #foot {
+    padding: 2rem 2rem;
+  }
+
+  .nav-footer {
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES - LARGE DESKTOP (1440px et plus)
+   ========================================================================== */
+
+@media (min-width: 1440px) {
+  .about-container,
+  .skills-container,
+  .projects-section,
+  .gallery-section {
+    max-width: 1400px;
+    padding: 4rem 3rem;
+  }
+
+  .profile-pic {
+    width: 380px;
+    height: 380px;
+  }
+
+  .cards {
+    gap: 2.2rem;
+  }
+
+  .gallery-grid {
+    gap: 2.2rem;
+  }
+}
+
+/* ==========================================================================
+   SECTION CONTACT - MOBILE FIRST
+   ========================================================================== */
+
+.contact-section {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  scroll-margin-top: 90px;
+  background: linear-gradient(135deg, rgba(0, 191, 255, 0.05) 0%, rgba(20, 64, 73, 0.05) 100%);
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.contact-section h2 {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: var(--titre1);
+}
+
+/* Mobile : Stack vertical */
+.contact-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ===== FORMULAIRE DE CONTACT ===== */
+.contact-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact-form label {
+  font-size: var(--fs-body);
+  color: var(--texte);
+  font-weight: 600;
+  display: block;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--titre1);
+  border-bottom: 1px solid var(--titre1);
+  background-color: var(--section2);
+  color: var(--texte);
+  font-size: var(--fs-body);
+  font-family: inherit;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--titre1);
+  background-color: rgba(0, 191, 255, 0.05);
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.2);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.btn-submit {
+  align-self: flex-start;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, var(--titre1) 0%, #0099cc 100%);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 191, 255, 0.3);
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 191, 255, 0.4);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+/* ===== BLOC D'INFORMATION ===== */
+.contact-info {
+  width: 100%;
+  background-color: var(--section2);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border-top: 1px solid var(--titre1);
+  border-bottom: 1px solid var(--titre1);
+}
+
+.contact-info h3 {
+  font-size: 1.3rem;
+  color: var(--titre1);
+  margin: 0 0 1.5rem 0;
+  font-weight: 700;
+}
+
+.info-item {
+  margin-bottom: 1.5rem;
+}
+
+.info-item h4 {
+  font-size: var(--fs-h4);
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+}
+
+.info-item p {
+  font-size: var(--fs-body);
+  color: var(--texte);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.info-description {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-description p {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--texte);
+  text-align: left;
+  margin: 0;
+}
+
+/* ==========================================================================
+   FOOTER - MOBILE FIRST
+   ========================================================================== */
+
+#foot {
+  background: linear-gradient(135deg, var(--section2) 0%, rgba(20, 64, 73, 0.8) 100%);
+  color: white;
+  padding: 2rem 1rem;
+  position: relative;
+  margin-top: 3rem;
+}
+
+#foot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #00bfff, transparent);
+}
+
+.footer-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ===== SECTION RÉSEAUX SOCIAUX ===== */
+.social-section {
+  text-align: center;
+  width: 100%;
+}
+
+.social-section h3 {
+  font-size: 1.2rem;
+  color: var(--titre1);
+  margin: 0 0 1.2rem 0;
+  font-weight: 700;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 48px;
+  height: 48px;
+  background-color: rgba(0, 191, 255, 0.1);
+  color: var(--titre1);
+  border: 1px solid var(--titre1);
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.social-link span {
+  display: none;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.social-link svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+/* Effet de hover */
+.social-link:hover {
+  background-color: var(--titre1);
+  color: var(--section2);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 191, 255, 0.3);
+}
+
+.social-link:hover svg {
+  transform: scale(1.1);
+}
+
+/* Variantes de couleurs par réseau */
+.social-link.linkedin:hover {
+  background-color: #0a66c2;
+  border-color: #0a66c2;
+  color: white;
+}
+
+.social-link.github:hover {
+  background-color: #333333;
+  border-color: #333333;
+  color: white;
+}
+
+.social-link.twitter:hover {
+  background-color: #1da1f2;
+  border-color: #1da1f2;
+  color: white;
+}
+
+.social-link.instagram:hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: transparent;
+  color: white;
+}
+
+.social-link.email:hover {
+  background-color: #ea4335;
+  border-color: #ea4335;
+  color: white;
+}
+
+/* ===== SECTION NAVIGATION FOOTER ===== */
+.footer-nav-section {
+  text-align: center;
+  width: 100%;
+}
+
+.footer-nav-section h3 {
+  font-size: 1.2rem;
+  color: var(--titre1);
+  margin: 0 0 1rem 0;
+  font-weight: 700;
+}
+
+.nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.nav-footer a {
+  color: var(--texte);
+  text-decoration: none;
+  font-size: var(--fs-body);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-footer a:hover {
+  color: var(--titre1);
+}
+
+.nav-footer a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--titre1);
+  transition: width 0.3s ease;
+}
+
+.nav-footer a:hover::after {
+  width: 100%;
+}
+
+/* ===== SECTION LÉGAL ===== */
+.footer-legal {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+  width: 100%;
+}
+
+.footer-legal p {
+  font-size: var(--fs-small);
+  color: var(--texte);
+  margin: 0 0 1rem 0;
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.legal-links a {
+  font-size: var(--fs-small);
+  color: var(--texte);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.legal-links a:hover {
+  color: var(--titre1);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES - TABLETTE (768px et plus)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  /* ===== SECTION CONTACT ===== */
+  .contact-section {
+    padding: 3rem 1.5rem;
+  }
+
+  .contact-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+  }
+
+  /* Tablette : 2 colonnes */
+  .contact-content {
+    flex-direction: row;
+    gap: 3rem;
+    align-items: flex-start;
+  }
+
+  .contact-form {
+    flex: 1;
+  }
+
+  .contact-info {
+    flex: 0 0 320px;
+  }
+
+  .btn-submit {
+    padding: 0.85rem 2.5rem;
+  }
+
+  /* ===== FOOTER ===== */
+  #foot {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .footer-container {
+    gap: 2.5rem;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .social-section {
+    text-align: left;
+    flex: 1;
+  }
+
+  .social-links {
+    justify-content: flex-start;
+    gap: 1.2rem;
+  }
+
+  .social-link {
+    width: 56px;
+    height: 56px;
+  }
+
+  .social-link span {
+    display: inline-block;
+  }
+
+  .social-link:hover span {
+    animation: slideIn 0.3s ease forwards;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-5px);
     }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .footer-nav-section {
+    text-align: center;
+    flex: 1;
+  }
+
+  .nav-footer {
+    gap: 2rem;
+  }
+
+  .footer-legal {
+    text-align: right;
+    flex: 1;
+    border-top: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 0;
+    padding-left: 1.5rem;
+  }
+
+  .footer-legal p {
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES - DESKTOP (1024px et plus)
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  /* ===== SECTION CONTACT ===== */
+  .contact-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  .contact-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .contact-content {
+    gap: 4rem;
+  }
+
+  .contact-form {
+    flex: 1;
+  }
+
+  .contact-info {
+    flex: 0 0 380px;
+  }
+
+  .contact-form {
+    gap: 1.75rem;
+  }
+
+  .form-group {
+    gap: 0.75rem;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    padding: 0.85rem 1.2rem;
+  }
+
+  .btn-submit {
+    padding: 0.9rem 3rem;
+    font-size: 1rem;
+  }
+
+  .contact-info {
+    padding: 2rem;
+  }
+
+  .contact-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .info-item {
+    margin-bottom: 1.75rem;
+  }
+
+  .info-item h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* ===== FOOTER ===== */
+  #foot {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .footer-container {
+    gap: 3rem;
+  }
+
+  .social-section h3,
+  .footer-nav-section h3 {
+    font-size: 1.3rem;
+  }
+
+  .social-links {
+    gap: 1.5rem;
+  }
+
+  .social-link {
+    width: 60px;
+    height: 60px;
+  }
+
+  .social-link svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-footer {
+    gap: 2.5rem;
+  }
+
+  .legal-links {
+    gap: 2rem;
+  }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES - LARGE DESKTOP (1440px et plus)
+   ========================================================================== */
+
+@media (min-width: 1440px) {
+  .contact-section,
+  #foot {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 4rem 3rem;
+  }
+
+  .contact-content {
+    gap: 5rem;
+  }
+
+  .contact-info {
+    flex: 0 0 420px;
+  }
+
+  .social-links {
+    gap: 1.75rem;
+  }
+
+  .social-link {
+    width: 64px;
+    height: 64px;
+  }
+
+  .nav-footer {
+    gap: 3rem;
   }
 }
