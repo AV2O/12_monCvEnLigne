@@ -1,177 +1,359 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mon Cv En Ligne</title>
-    <link rel="stylesheet" href="CSS/styles.css">
-    <script src="JS/script.js" defer></script> 
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600&display=swap"
-        rel="stylesheet">
-</head>
+    <link rel="stylesheet" href="CSS/styles.css" />
+    <link rel="stylesheet" href="CSS/layout.css" />
+    <script src="JS/script.js" defer></script>
+    <script src="JS/competence.js" defer></script>
 
-<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
     <header>
-        <nav class="navbar">
-            <section class="name">
-                <h1>DIOMANDE Aboubakar</h1>
-                <p>Developpeur front</p>
-            </section>
-            <div class="nav-menu">
-                <a href="#">A propos</a>
-                <a href="#">Compétences</a>
-                <a href="#">Expériences</a>
-                <a href="#">Formation</a>
-                <a href="#">Projets</a>
-                <a href="#">Contact</a>
-            </div>
-            <div class="burger" id="burger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </nav>
+      <nav class="navbar">
+        <section class="name">
+          <h1>DIOMANDE Aboubakar</h1>
+          <p>Developpeur Full-Stack Junior</p>
+        </section>
+
+        <!-- 🔗 Liens corrigés pour correspondre parfaitement aux h2 de tes sections -->
+        <div class="nav-menu">
+          <a href="#qui-suis-je">Qui suis-je ?</a>
+          <a href="#mes-competences">Mes Compétences Techniques</a>
+          <a href="#projets">Mes Projets</a>
+          <a href="#galerie">Galerie des images</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="burger" id="burger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </nav>
     </header>
+
     <main>
-        <section class="black">
-            <h2>A propos</h2>
-            <span></span>
-            <div class="container">
-                <img src="img/Capture d'écran 2026-01-20 171815.png" alt="ma photo de profil">
-                <article class="propos">
-                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam maxime animi assumenda ea<br>
-                        aperiam reprehenderit recusandae, nostrum atque, architecto, minus debitis? Aut iusto tenetur
-                        amet,<br> harum excepturi totam architecto similique asperiores nostrum ab quaerat.<br> Ad esse
-                        dolores reiciendis quidem veritatis.</p>
-                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatibus, corporis ea.<br> Porro
-                        quisquam vero eius natus dignissimos fugit doloremque, culpa laudantium id nisi voluptatibus.
-                        <br>Deserunt iusto optio vitae modi beatae.
-                    </p>
-                    <article class="donnees">
-                        <p>Email : <a href="#">xyz@mail.fr</a></p>
-                        <p>Téléphone : <a href="#">+33 6 12 34 56 78</a></p>
-                        <p>Localisation : <a href="#">Caen, France</a></p>
-                    </article>
-                </article>
+      <!-- 🎯 Section Qui suis-je ? -->
+      <section
+        id="qui-suis-je"
+        class="about-container"
+        aria-labelledby="about-title"
+      >
+        <h2 id="about-title">Qui suis-je ?</h2>
+
+        <div class="container-about">
+          <article class="propos">
+            <p>
+              Développeur Full-Stack, je donne vie à vos projets numériques à
+              travers des solutions web sur mesure, du design à la base de
+              données. Alliant créativité visuelle et logique technique, je mets
+              ma rigueur, mon assiduité et ma passion du développement au
+              service de votre performance. Confiez-moi vos idées, je les
+              transforme en interfaces modernes, propres et optimisées pour vos
+              utilisateurs.
+            </p>
+          </article>
+
+          <img
+            src="img/profil-photo.webp"
+            alt="Photo de profil de DIOMANDE Aboubakar"
+            width="400"
+            height="400"
+            class="profile-pic"
+          />
+        </div>
+      </section>
+
+      <!-- 🎯 Section Compétences -->
+      <section
+        id="mes-competences"
+        class="skills-container"
+        aria-labelledby="skills-title"
+      >
+        <h2 id="skills-title">Mes Compétences Techniques</h2>
+
+        <div class="accordion">
+          <article class="accordion-item active">
+            <button class="accordion-header" aria-expanded="true">
+              <h3>Développement Front-End</h3>
+              <span class="icon"></span>
+            </button>
+            <div class="accordion-content">
+              <div class="cards">
+                <div class="barre">
+                  <img src="assets/logos/html5.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>HTML5</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/css3.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>CSS3</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/javascript.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>JavaScript</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/bootstrap.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>Bootstrap</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/tailwindcss.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>Tailwind CSS</h4>
+                </div>
+              </div>
             </div>
-        </section>
-        <section id="grey">
-            <h2>Compétences</h2>
-            <span></span>
-            <article class="cards">
-                <article class="barre">
-                    <h3>HTML5 / CSS3</h3>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <h3>Développement Back-End & Outils</h3>
+              <span class="icon"></span>
+            </button>
+            <div class="accordion-content">
+              <div class="cards">
+                <div class="barre">
+                  <img src="assets/logos/php.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>PHP</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/symfony.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>Symfony</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/laravel.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>Laravel</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/mysql.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>MySQL</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/mongodb.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>MongoDB</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/phpmyadmin.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>phpMyAdmin</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/docker.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>Docker</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/github.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>GitHhub</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/gitlab.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>Gitlab</h4>
+                </div>
+                <div class="barre">
+                  <img src="assets/logos/copilot_dark.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>GitCopilot</h4>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <h3>Design & Interface</h3>
+              <span class="icon"></span>
+            </button>
+            <div class="accordion-content">
+              <div class="cards">
+                <div class="barre">
+                  <img src="assets/logos/figma.svg" alt="" width="60" height="60" class="skill-icon" />
+                  <h4>Figma</h4>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 🎯 Section Mes Projets -->
+      <section
+        id="projets"
+        class="projects-section"
+        aria-labelledby="projects-title"
+      >
+        <h2 id="projects-title">Mes Projets</h2>
+
+        <div class="projects-container">
+          <div class="timeline-column">
+            <ul class="timeline-list">
+              <li class="timeline-item">
+                <article class="project-card">
+                  <h3>CaptainHook</h3>
+                  <h4>Technologies utilisées (PHP / Laravel / Docker)</h4>
+                  <p>
+                    Application dynamique pour un coiffeur de dreadlocks
+                    (dashboard client et admin, messagerie, notifications,
+                    gestion des créneaux, réservation dynamique ...)
+                  </p>
                 </article>
-                <article class="barre">
-                    <h3>Javascript</h3>
+              </li>
+
+              <li class="timeline-item">
+                <article class="project-card">
+                  <h3>GymAccord</h3>
+                  <h4>Technologies utilisées (PHP / Symfony / Docker)</h4>
+                  <p>
+                    Application dynamique et factice d'une salle de sport
+                    (réservation, dashboard, choix forfait de sport ...)
+                  </p>
                 </article>
-                <article class="barre">
-                    <h3>GitHub</h3>
+              </li>
+
+              <li class="timeline-item">
+                <article class="project-card">
+                  <h3>Allociné</h3>
+                  <h4>Technologies utilisées (Vanilla JS / MySQL)</h4>
+                  <p>Application de gestion d'affichage de film (V1)</p>
                 </article>
-            </article>
-        </section>
-        <section class="black">
-            <h2>Expériences professionnelles</h2>
-            <span></span>
-            <article id="exp-pro">
-                <ul>
-                    <li>
-                        <p>11/2025</p>
-                        <p>Stage</p>
-                        <P>HighFive</P>
-                        <p>Stage découverte du métier de developpeur en utilisant Wordpress</p>
-                    </li>
-                    <li>
-                        <p>11/2025</p>
-                        <p>Stage</p>
-                        <p>RapideWeb</p>
-                        <p>Stage novembre 2025 chez RapideWeb</p>
-                    </li>
-                    <li>
-                        <p>10/2025</p>
-                        <p>Recherche de formation DEV</p>
-                        <p>EEDN</p>
-                        <p>Prise de contact avec l'école EEDN et Transition Pro</p>
-                    </li>
-                </ul>
-            </article>
-        </section>
-        <section id="gre2">
-            <h2>Formation</h2>
-            <span></span>
-            <article class="cards-form">
-                <article class="card-form">
-                    <p>12/2025</p>
-                    <div>
-                        <h3>Entrée en formation</h3>
-                        <h4>EEDN</h4>
-                        <p>Lorem ipsum dolor sit amet.</p>
-                    </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="timeline-column">
+            <ul class="timeline-list">
+              <li class="timeline-item">
+                <article class="project-card">
+                  <h3>GourmeTech</h3>
+                  <h4>Technologies utilisées (HTML / CSS / JS)</h4>
+                  <p>
+                    Application culinaire avec filtrage des recettes en js ...
+                  </p>
                 </article>
-                <article class="card-form">
-                    <p>12/2025</p>
-                    <div>
-                        <h3>HTML et CSS3</h3>
-                        <h4>EEDN</h4>
-                        <p>Lorem ipsum dolor sit amet.</p>
-                    </div>
+              </li>
+
+              <li class="timeline-item">
+                <article class="project-card">
+                  <h3>CityPulse</h3>
+                  <h4>Technologies utilisées (HTML / CSS / JS)</h4>
+                  <p>Application basée sur le responsive</p>
                 </article>
-            </article>
-        </section>
-        <section class="black">
-            <h2>Galerie des images</h2>
-            <span></span>
-            <section class="galery">
-                <figure class="photo-cv">
-                    <img src="img/keyboard.jpg" alt="Portrait professionnel AV2O" loading="lazy">
-                    <figcaption>Mon portrait pro 2026</figcaption>
-                </figure>
-                <figure class="photo-cv">
-                    <img src="img/keyboard.jpg" alt="Portrait professionnel AV2O" loading="lazy">
-                    <figcaption>Mon portrait pro 2026</figcaption>
-                </figure>
-                <figure class="photo-cv">
-                    <img src="img/keyboard.jpg" alt="Portrait professionnel AV2O" loading="lazy">
-                    <figcaption>Mon portrait pro 2026</figcaption>
-                </figure>
-                <figure class="photo-cv">
-                    <img src="img/keyboard.jpg" alt="Portrait professionnel AV2O" loading="lazy">
-                    <figcaption>Mon portrait pro 2026</figcaption>
-                </figure>
-                <figure class="photo-cv">
-                    <img src="img/keyboard.jpg" alt="Portrait professionnel AV2O" loading="lazy">
-                    <figcaption>Mon portrait pro 2026</figcaption>
-                </figure>
-                <figure class="photo-cv">
-                    <img src="img/keyboard.jpg" alt="Portrait professionnel AV2O" loading="lazy">
-                    <figcaption>Mon portrait pro 2026</figcaption>
-                </figure>
-            </section>
-        </section>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🎯 Section Galerie des images -->
+      <section 
+        id="galerie" 
+        class="gallery-section" 
+        aria-labelledby="gallery-title"
+      >
+        <h2 id="gallery-title">Galerie des images</h2>
+
+        <div class="gallery-grid">
+          <figure class="photo-cv">
+            <img
+              src="img/keyboard.jpg"
+              alt="Portrait professionnel de DIOMANDE Aboubakar - Version Clavier"
+              loading="lazy"
+              width="400"
+              height="300"
+            />
+            <figcaption>Mon portrait pro 2026</figcaption>
+          </figure>
+
+          <figure class="photo-cv">
+            <img
+              src="img/keyboard.jpg"
+              alt="Portrait professionnel de DIOMANDE Aboubakar - Version Clavier"
+              loading="lazy"
+              width="400"
+              height="300"
+            />
+            <figcaption>Mon portrait pro 2026</figcaption>
+          </figure>
+
+          <figure class="photo-cv">
+            <img
+              src="img/keyboard.jpg"
+              alt="Portrait professionnel de DIOMANDE Aboubakar - Version Clavier"
+              loading="lazy"
+              width="400"
+              height="300"
+            />
+            <figcaption>Mon portrait pro 2026</figcaption>
+          </figure>
+
+          <figure class="photo-cv">
+            <img
+              src="img/keyboard.jpg"
+              alt="Portrait professionnel de DIOMANDE Aboubakar - Version Clavier"
+              loading="lazy"
+              width="400"
+              height="300"
+            />
+            <figcaption>Mon portrait pro 2026</figcaption>
+          </figure>
+
+          <figure class="photo-cv">
+            <img
+              src="img/keyboard.jpg"
+              alt="Portrait professionnel de DIOMANDE Aboubakar - Version Clavier"
+              loading="lazy"
+              width="400"
+              height="300"
+            />
+            <figcaption>Mon portrait pro 2026</figcaption>
+          </figure>
+
+          <figure class="photo-cv">
+            <img
+              src="img/keyboard.jpg"
+              alt="Portrait professionnel de DIOMANDE Aboubakar - Version Clavier"
+              loading="lazy"
+              width="400"
+              height="300"
+            />
+            <figcaption>Mon portrait pro 2026</figcaption>
+          </figure>
+        </div>
+      </section>
     </main>
-    <footer id="grey">
-        <h2>Contact</h2>
-        <span></span>
-        <p>N'hésitez pas à me contacter pour discuter de vos projets ou opportunités de collaboration.</p>
-        <article>
-            <nav>
-                <a href="#">LinkedIn</a>
-                <a href="#">GitHub</a>
-                <a href="#">Instagram</a>
-                <a href="#">Portfolio</a>
-            </nav>
-        </article>
-        <article>
-            <p>&copy DIOMANDE Aboubakar, 2026, Tous droit réservés.</p>
-        </article>
+
+    <!-- 🎯 Bloc Pied de page / Contact (ID synchronisé avec la navbar) -->
+    <footer id="contact">
+      <h2>Contact</h2>
+      <p>
+        N'hésitez pas à me contacter pour discuter de vos projets ou
+        opportunités de collaboration.
+      </p>
+      <article>
+        <div class="donnees">
+          <p>Email : <a href="mailto:xyz@mail.fr">xyz@mail.fr</a></p>
+          <p>Téléphone : <a href="tel:+33612345678">+33 6 12 34 56 78</a></p>
+          <p>Localisation : <a href="#">Caen, France</a></p>
+        </div>
+        <nav class="nav-footer">
+          <a href="#">LinkedIn</a>
+          <a href="#">GitHub</a>
+          <a href="#">Instagram</a>
+          <a href="#">Portfolio</a>
+        </nav>
+      </article>
+      <article>
+        <p>&copy; DIOMANDE Aboubakar, 2026, Tous droits réservés.</p>
+      </article>
     </footer>
 
     <div class="cursor"></div>
     <div class="cursor-trail"></div>
-</body>
-
+  </body>
 </html>

@@ -1,498 +1,662 @@
-/* ======== RACINE ======== */
-:root {
-    /* ===== couleur ===== */
-    --section1: #0A0A0A;
-    --section2: #000;
-    --titre1: #00D4FF;
-    --texte: #ffff;
-    --footer: #1A1A1A;
+/* ==========================================================================
+   SECTION QUI SUIS-JE : FULL WINDOW (100vh) & RESPONSIVE
+   ========================================================================== */
 
-    /* ===== texte ===== */
-    --size-h1: 1.5rem;
-    --size-h2: 3.5rem;
-    --size-p1: 2rem;
-    --size-p2: 1.5rem;
-    --epais: 100;
+/* Conteneur principal calé à 100vh */
+.about-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 1rem;
 
-    /* ===== police ===== */
-    --police: 'Poppins', 'Inter', system-ui, sans-serif;
-    font-size: 62%;
+  /* Force la section à prendre exactement toute la hauteur de l'écran */
+  min-height: 80vh;
+
+  /* Centre verticalement tout le contenu à l'intérieur des 100vh */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-/* ======== RESET ======== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* Même style exact que la section compétences pour le H2 */
+.about-container h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 4rem; /* Un peu plus d'espace sous le titre */
+  color: var(--titre1);
 }
 
-.name {
-    text-align: start;
+/* Flexbox pour aligner le texte et l'image sur la même ligne (Desktop) */
+.container-about {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  width: 100%;
 }
 
-
-/* ======== CURSOR ======== */
-body {
-    cursor: none;
+/* Le bloc de texte descriptif */
+.propos {
+  flex: 1; /* Prend tout l'espace disponible à gauche */
 }
 
-.cursor {
-    position: fixed;
-    width: 12px;
-    height: 12px;
-    background: var(--titre1);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 99999;
-    mix-blend-mode: difference;
+.propos p {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--texte);
+  margin: 0;
+  text-align: justify; /* Aligne proprement le texte à gauche et à droite */
 }
 
-.cursor-trail {
-    position: fixed;
-    width: 40px;
-    height: 40px;
-    background: radial-gradient(circle, rgba(0, 191, 255, 0.6) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    filter: blur(8px);
+/* Style de ta photo de profil */
+.profile-pic {
+  width: 350px; /* Taille contrôlée sur Desktop */
+  height: 350px;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
-/* ======== BODY BASE ======== */
-body {
-    font-family: var(--police);
-    font-weight: none;
-    width: 100%;
-    overflow-x: hidden;
-}
+/* 🛠️ AJUSTEMENT DU DÉCALAGE POUR TOUTES LES SECTIONS À ANCRE */
 
-/* ======== TYPOGRAPHIE ======== */
-h1,
-h2,
-h3,
-h4 {
-    color: var(--titre1);
-}
-
-h2 {
-    font-size: var(--size-h2);
-    text-align: center;
-}
-
-span {
-    display: block;
-    width: 7rem;
-    height: 0.2rem;
-    background-color: var(--titre1);
-    border-radius: 1.6rem;
-    margin: 1rem auto;
-}
-
-p,
-a {
-    color: var(--texte);
-}
-
-a {
-    text-decoration: none;
-}
-
-/* ======== COULEURS SECTIONS ======== */
-.black {
-    background-color: var(--section1);
-}
-
-#grey {
-    background-color: var(--section2);
-}
-
-.black,
-#grey {
-    padding: 2rem;
-}
-
-/* ======== HEADER ======== */
-
-header {
-    background-color: var(--section2);
-    padding: 1rem;
-}
-
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.7rem;
-}
-
-
-.navbar .nav-menu {
-    position: fixed;
-    top: 70px;
-    right: 0;
-    width: 100%;
-    background: #333;
-    list-style: none;
-    padding: 2rem 0;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-20px) scale(0.9);
-    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-.nav-menu.active {
-    display: flex;
-    flex-direction: column;
-    width: 70%;
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) scale(1);
-    gap: 2rem;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--section1);
-}
-
-
-.nav-menu a {
-
-    text-decoration: none;
-    font-weight: 500;
-    transition: all 0.3s ease;
-
-}
-
-.nav-menu a:hover {
-    background: #00bfff;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 191, 255, 0.4);
-}
-
-/* ======== BURGER ======== */
-.burger {
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-    /* z-index: 100; */
-}
-
-.bar {
-    width: 25px;
-    height: 2px;
-    
-    transition: 3s;
-    background-color: var(--titre1);
-    
-}
-
-.burger.active .bar:nth-child(1) {
-    transform: rotate(45deg) translateX(-10px);
-    transform-origin: center;
-}
-
-.burger.active .bar:nth-child(2) {
-    opacity: 0;
-}
-
-.burger.active .bar:nth-child(3) {
-    transform: rotate(-45deg) translateX(-10px);
-    transform-origin: center;
+#qui-suis-je,
+#mes-competences {
+  scroll-margin-top: 90px; 
 }
 
 
 
-/* ======== SECTION A PROPOS ======== */
-.container {
-    display: grid;
-    grid-template-columns: 300px 1000px;
-    align-items: center;
-    margin: 3rem;
-    padding: 3rem;
+/* ==========================================================================
+   SECTION COMPÉTENCES COMPLETES : STYLE ACCORDÉON
+   ========================================================================== */
+.skills-container:target {
+  /* On recalcule la hauteur de mise au focus pour s'assurer qu'elle s'ajuste 
+     parfaitement avec la nav sans déborder en bas de l'écran */
+  height: calc(100vh - 90px); 
+  min-height: calc(100vh - 90px);
 }
 
-.container .propos {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+/* Conteneur principal de la section */
+.skills-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+
+  /* Préparation pour la transition de hauteur */
+  min-height: auto;
+  transition:
+    min-height 0.5s ease,
+    height 0.5s ease;
 }
 
-.container .propos .donnees {
-    background-color: var(--section2);
-    height: 12rem;
-    width: 55rem;
-    border-radius: 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    justify-content: center;
-    padding: 1.5rem;
-    border-left: var(--titre1) solid;
-    transition: all 0.4s ease;
+/* 🎯 QUAND ON CLIQUE SUR LE LIEN D'ANCRE NAV (Focus 80vh) */
+.skills-container:target {
+  height: 80vh; /* Prend exactement 80% de la hauteur de l'écran */
+  min-height: 80vh;
+  overflow-y: auto; /* Si un accordéon trop grand est ouvert, on peut scroller juste DANS la section */
+  scroll-behavior: smooth;
 }
 
-.donnees:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    border-left-width: 8px;
+/* Titre principal de la section H2 */
+.skills-container h2 {
+  text-align: center;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: var(--titre1);
 }
 
-/* ======== SECTION COMPÉTENCES ======== */
+/* Conteneur global de l'accordéon */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* Élément de l'accordéon (l'enveloppe de chaque catégorie) */
+.accordion-item {
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Le bouton-titre cliquable (H3) */
+.accordion-header {
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Style des H3 spécifiques à l'intérieur du bouton */
+.accordion-header h3 {
+  font-size: var(--fs-h3);
+  color: var(--texte);
+  margin: 0;
+  text-align: left;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+/* Changement de couleur du titre au survol du bouton */
+.accordion-header:hover h3 {
+  color: var(--titre1);
+}
+
+/* La petite flèche animée à droite de chaque catégorie */
+.accordion-header .icon {
+  width: 14px;
+  height: 14px;
+  border-right: 3px solid var(--titre1);
+  border-bottom: 3px solid var(--titre1);
+  transform: rotate(45deg);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-right: 1rem;
+}
+
+/* Rotation de la flèche vers le haut quand la catégorie est active (ouverte) */
+.accordion-item.active .accordion-header .icon {
+  transform: rotate(-135deg);
+}
+
+/* Enveloppe du contenu (Caché par défaut) */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Déploiement automatique dès que la classe .active est ajoutée par le JS */
+.accordion-item.active .accordion-content {
+  max-height: 1200px; /* Hauteur maximale sécurisée pour laisser respirer la grille ouverte */
+}
+
+/* ==========================================================================
+   LA GRILLE DES CARTES (À l'intérieur de l'accordéon)
+   ========================================================================== */
+
+/* Grille principale : 3 cartes par ligne sur ordinateur */
 .cards {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    justify-content: center;
-    align-items: center;
-    padding: 5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 2rem 0.5rem 3rem 0.5rem;
+  width: 100%;
 }
 
+/* Ton style de carte rectangle d'origine préservé */
 .barre {
-    width: 70%;
-    height: 50px;
-    background-color: var(--section1);
-    color: var(--texte);
-    padding: 20px;
-    border-radius: 1.2rem;
+  width: 100%;
+  background-color: var(--section2);
+  color: var(--texte);
+  padding: 30px 20px;
+  border-radius: 1.2rem;
+  border-top: var(--titre1) solid 1px;
+  border-bottom: var(--titre1) solid 1px;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+
+  /* Alignement intérieur : Image en haut, texte centré en dessous */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
 }
 
-/* ======== SECTION EXPÉRIENCES ======== */
-#exp-pro ul {
-    display: flex;
-    flex-direction: column;
+/* Effet de lévitation au survol */
+.barre:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 212, 255, 0.12);
+}
+
+/* Style des icônes SVG des langages */
+.skill-icon {
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+/* Léger zoom de l'icône au survol pour donner de la vie */
+.barre:hover .skill-icon {
+  transform: scale(1.05);
+}
+
+/* Style des noms de langages (H4) */
+.barre h4 {
+  margin: 0;
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ==========================================================================
+   SECTION MES PROJETS : DOUBLE TIMELINE SANS CARTES
+   ========================================================================== */
+
+.projects-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+  scroll-margin-top: 90px;
+}
+
+/* Style uniforme pour le H2 */
+.projects-section h2 {
+  text-align: center;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  margin-bottom: 4rem;
+  color: var(--titre1);
+}
+
+/* Conteneur principal (2 colonnes sur Desktop) */
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4rem;
+  width: 100%;
+}
+
+/* Structure de la liste de la timeline */
+.timeline-list {
+  list-style: none;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem; /* Espace vertical entre deux projets d'une même colonne */
+}
+
+/* Ton dégradé de ligne verticale d'origine */
+.timeline-list::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #00bfff 0%, #144049 100%);
+  margin-left: 0.45rem;
+}
+
+/* L'élément de la liste (le point d'ancrage de la carte) */
+.timeline-item {
+  position: relative;
+  padding-left: 3rem; /* Décale pour laisser la place au point turquoise */
+}
+
+/* Ton point turquoise d'origine */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5rem; /* Aligné verticalement avec la date du projet */
+  width: 1rem;
+  height: 1rem;
+  background: #00bfff;
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.6);
+}
+
+/* ==========================================================================
+   STYLE DES CONTENUS DES PROJETS (SANS BLOC CARTE)
+   ========================================================================== */
+
+.project-card {
+  background: transparent; /* Suppression du fond */
+  border-left: none;        /* Suppression de la bordure gauche */
+  border-radius: 0;         /* Suppression des arrondis */
+  padding: 0;               /* Plus besoin de marge interne */
+  transition: transform 0.4s ease;
+}
+
+/* Léger effet de lévitation au survol du contenu complet */
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Date du projet */
+.project-date {
+  font-size: var(--fs-small);
+  color: var(--titre1);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Titre du projet */
+.project-card h3 {
+  color: #ffffff;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  text-align: left;
+}
+
+/* Technos utilisées */
+.project-card h4 {
+  color: var(--titre1);
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+}
+
+/* Description Lorem */
+.project-card p {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--texte);
+  margin: 0;
+  text-align: justify;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (S'adapte aux tablettes et mobiles)
+   ========================================================================== */
+
+/* 💻 TABLETTES (Écrans inférieurs à 1024px) */
+@media (max-width: 1024px) {
+  .projects-container {
+    gap: 3rem; /* On resserre l'espace entre les deux colonnes */
+  }
+}
+
+/* 📱 MOBILES (Écrans inférieurs à 767px) */
+@media (max-width: 767px) {
+  .projects-section {
+    padding: 2rem 1rem;
+  }
+
+  .projects-section h2 {
+    font-size: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Sur mobile, on repasse sur 1 seule colonne de lecture */
+  .projects-container {
+    grid-template-columns: 1fr;
     gap: 3rem;
-    justify-content: center;
+  }
 }
 
-#exp-pro ul p:nth-of-type(1) {
-    color: var(--titre1);
+/* ==========================================================================
+   SECTION GALERIE : CONFIGURATION FOCUS (80vh) & IMAGES COMPACTES
+   ========================================================================== */
+
+.gallery-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  scroll-margin-top: 90px;
+  
+  /* Préparation pour la transition de hauteur */
+  min-height: auto;
+  transition: min-height 0.5s ease, height 0.5s ease;
 }
 
-#exp-pro ul p:nth-of-type(2) {
-    font-size: 1.2rem;
+/* 🎯 QUAND ON CLIQUE SUR LE LIEN "GALERIE" DANS LA NAV */
+.gallery-section:target {
+  height: calc(100vh - 90px);     /* Aligné sur les 80vh restants sous la nav */
+  min-height: calc(100vh - 90px);
+  overflow-y: auto;                 /* Permet de scroller proprement à l'intérieur si besoin */
+  scroll-behavior: smooth;
 }
 
-ul p:nth-of-type(3) {
-    color: var(--titre1);
+/* Alignement du titre H2 */
+.gallery-section h2 {
+  text-align: center;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  margin-bottom: 2.5rem; /* Réduit pour gagner de la place verticalement */
+  color: var(--titre1);
 }
 
-ul {
-    list-style: none;
-    position: relative;
+/* Grille principale : 3 colonnes sur PC */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem; /* Un peu plus serré pour optimiser l'espace visuel */
+  width: 100%;
 }
 
-ul::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: linear-gradient(to bottom, #00bfff 0%, #144049 100%);
-    margin-left: 0.45rem;
-}
-
-li {
-    position: relative;
-    padding-left: 5rem;
-}
-
-li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 1rem;
-    height: 1rem;
-    background: #00bfff;
-    border-radius: 50%;
-    box-shadow:
-        inset 0 0 0 0.08rem #00bfff,
-        inset 0 0 0 2px black;
-}
-
-/* ======== SECTION FORMATION ======== */
-#gre2 {
-    background: #0a0a0a;
-    color: white;
-    padding: 6rem 2rem;
-}
-
-.cards-form {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-    gap: 3rem;
-    max-width: 1100px;
-    margin: 50px auto;
-}
-
-.card-form {
-    background: var(--section2);
-    border-left: 5px solid #00bfff;
-    border-radius: 16px;
-    padding: 2.5rem;
-    transition: all 0.4s ease;
-}
-
-.card-form:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    border-left-width: 8px;
-}
-
-.card-form>p {
-    font-size: 1.1rem;
-    opacity: 0.8;
-    margin-bottom: 1rem;
-    min-width: 5rem;
-}
-
-.card-form h3 {
-    color: white;
-    margin: 0 0 0.5rem 0;
-    font-size: 1.5rem;
-}
-
-.card-form h4 {
-    color: #00bfff;
-    margin: 0 0 1rem 0;
-    font-size: 1.125rem;
-}
-
-.card-form p:last-child {
-    margin: 0;
-    opacity: 0.85;
-    line-height: 1.6;
-}
-
-/* ======== SECTION GALERIE ======== */
-.galery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, auto);
-    gap: 2rem;
-    max-width: 1200px;
-    margin: 4rem auto;
-    padding: 0 1rem;
-}
-
-.galery img {
-    height: 250px;
-}
-
+/* Le conteneur d'image (figure) - Hauteur réduite pour tout voir d'un coup */
 .photo-cv {
-    position: relative;
-    overflow: hidden;
-    border-radius: 1rem;
-    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  height: 200px; /* 💡 Hauteur max réduite à 160px pour un effet mosaïque compact */
+  border-top: var(--titre1) solid 1px;
+  border-bottom: var(--titre1) solid 1px;
 }
 
+/* Style de l'image interne */
 .photo-cv img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
+/* Effet de zoom au survol */
 .photo-cv:hover img {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 
+/* Ton effet de légende qui remonte du bas */
 .photo-cv figcaption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(transparent 0%, rgba(0, 191, 255, 0.92) 30%);
-    color: white;
-    padding: 2rem 1.5rem 1.5rem;
-    transform: translateY(100%);
-    transition: transform 0.4s ease;
-    font-weight: 600;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent 0%, rgba(0, 191, 255, 0.95) 40%);
+  color: white;
+  padding: 1.5rem 1rem 1rem; /* Padding un poil réduit pour les petites cartes */
+  font-size: var(--fs-body);
+  font-weight: 500;
+  text-align: center;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
 }
 
+/* Fait remonter la légende au survol */
 .photo-cv:hover figcaption {
-    transform: translateY(0);
+  transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Tablette et Mobile)
+   ========================================================================== */
+
+/* 💻 TABLETTES (Écrans inférieurs à 1024px) */
+@media (max-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
+    gap: 1.2rem;
+  }
+  
+  .photo-cv {
+    height: 150px;
+  }
+}
+
+/* 📱 MOBILES (Écrans inférieurs à 767px) */
+@media (max-width: 767px) {
+  .gallery-section {
+    padding: 2rem 1rem;
+  }
+
+  /* Désactivation du mode 80vh strict sur mobile pour éviter que l'écran soit trop écrasé */
+  .gallery-section:target {
+    height: auto;
+    min-height: auto;
+  }
+
+  .gallery-section h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr; /* 1 seule colonne pour le scroll fluide au doigt */
+    gap: 1.2rem;
+  }
+
+  .photo-cv {
+    height: 180px; /* On redonne un peu de hauteur sur mobile pour la lisibilité */
+  }
 }
 
 /* ======== FOOTER ======== */
-#grey {
-    background: #0a0a0a;
-    color: white;
-    padding: 4rem 2rem 3rem;
-    text-align: center;
-    position: relative;
+#foot {
+  background: var(--section2);
+  color: white;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
 }
 
-#grey::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, #00bfff, transparent);
+#foot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #00bfff, transparent);
 }
 
-#grey p {
-    max-width: 600px;
-    margin: 0 auto 3rem;
-    font-size: 1.125rem;
-    line-height: 1.6;
-    opacity: 0.9;
+.nav-footer {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
 }
 
-
-#grey article:last-child {
-    opacity: 0.6;
-    font-size: 0.875rem;
-}
-
-/* ======== RESPONSIVE ======== */
+/* ======== RESPONSIVE TABLETTE ======== */
 @media (min-width: 768px) {
-    .navbar .nav-menu {
-        display: flex;
-        position: static;
-        gap: 2rem;
-        flex-direction: row;
-        background: none;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-        height: auto;
-        padding: 0 2rem;
-    }
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .galery {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    .navbar .nav-menu.active {
-        /* ← Même spécificité que mobile */
-        gap: inherit;
-        /* Ignore active */
-        justify-content: inherit;
-        align-items: inherit;
-        background-color: inherit;
-    }
-
-    .burger {
-        display: none;
-    }
+  .container {
+    grid-template-columns: repeat(
+      2,
+      1fr
+    ); /* Met "À propos" et "Données" côte à côte */
+  }
 }
 
-
-
-
+/* ======== RESPONSIVE DESKTOP (Modifié & Optimisé) ======== */
 @media (min-width: 1024px) {
-    .nav-menu a {
+  .container-about {
+    gap: 10rem;
+    width: 1000px;
+  }
 
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
-        padding: 0.75rem 1.75rem;
-        border-radius: 50px;
-        text-decoration: none;
-        font-weight: 500;
-        backdrop-filter: blur(10px);
-        transition: all 0.3s ease;
-        border: 1px solid rgba(255, 255, 255, 0.2);
+  .profile-pic {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  /* Conteneur "À propos" plus large et propre */
+  .container {
+    grid-template-columns: 1.2fr 0.8fr; /* Texte à gauche plus large, carte à droite */
+    gap: 5rem;
+    text-align: left;
+    padding: 20px;
+  }
+  .skills-container {
+    padding: 2rem 1rem;
+  }
+
+  .skills-container h2 {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    margin-bottom: 2rem;
+  }
+
+  .accordion-header h3 {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    padding-bottom: 2rem;
+  }
+
+  .barre {
+    padding: 20px; /* Moins de vide interne sur mobile pour économiser l'écran */
+  }
+
+  .cards-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Galerie sur 3 colonnes */
+  .galery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* ==========================================================================
+   RESPONSIVE DESIGN (Tablette et Mobile)
+   ========================================================================== */
+
+  /* 📱 MOBILES (Écrans de moins de 767px) */
+  @media (max-width: 767px) {
+    .about-container {
+      /* Sur mobile, le 100vh peut couper le texte s'il y en a trop. 
+       On passe en "auto" pour éviter les bugs d'affichage tout en gardant du padding */
+      min-height: auto;
+      padding: 4rem 1rem;
     }
 
+    .about-container h2 {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+    }
+
+    /* On passe le texte et l'image l'un en dessous de l'autre */
+    .container-about {
+      flex-direction: column-reverse; /* Met l'image en haut et le texte en bas sur smartphone */
+      gap: 2rem;
+    }
+
+    .propos p {
+      font-size: var(--fs-body);
+      line-height: 1.7;
+      text-align: left; /* Plus lisible sur petit écran */
+    }
+
+    .profile-pic {
+      width: 220px;
+      height: 220px;
+    }
+  }
 }

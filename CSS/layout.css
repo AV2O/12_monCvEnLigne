@@ -1,0 +1,317 @@
+/* ======== RACINE ======== */
+:root {
+  /* ===== couleur ===== */
+  --section1: #0a0a0a;
+  --section2: #000;
+  --titre1: #00d4ff;
+  --texte: #ffff;
+  --footer: #1a1a1a;
+
+  /* Titres principaux (ex: H1 de la bannière d'accueil) */
+  --fs-h1: clamp(2.25rem, 5vw + 1rem, 4rem);       /* Mobile: ~36px | Desktop: 64px */
+  
+  /* Grands Titres de section (ex: Tes H2 "Qui suis-je ?", "Compétences") */
+  --fs-h2: clamp(1.75rem, 3vw + 1rem, 2.75rem);   /* Mobile: ~28px | Desktop: 44px */
+  
+  /* Sous-titres de catégories (ex: Tes H3 de catégories de compétences) */
+  --fs-h3: clamp(1.4rem, 2vw + 1rem, 1.9rem);     /* Mobile: ~22px | Desktop: ~33px */
+  
+  /* Titres de cartes ou éléments (ex: Tes H4 de langages HTML5, PHP...) */
+  --fs-h4: clamp(1.15rem, 1vw + 1rem, 1.35rem);   /* Mobile: ~18px | Desktop: ~21px */
+  
+  /* Texte de paragraphe standard (Le corps de ton texte dans "Qui suis-je ?") */
+  --fs-body: clamp(1rem, 0.5vw + 0.9rem, 1.4rem); /* Mobile: 16px   | Desktop: 18.4px */
+  
+  /* Petits textes (ex: Mentions, dates de projets, boutons secondaires) */
+  --fs-small: clamp(0.85rem, 0.3vw + 0.8rem, 0.95rem); /* Mobile: ~13.5px | Desktop: ~15px */
+
+
+  /* ===== police ===== */
+  --police: "Poppins", "Inter", system-ui, sans-serif;
+  font-size: 62.5%; /* Changé à 62.5% (exactement 10px pour faciliter les calculs) */
+}
+
+/* ======== RESET ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ======== CURSOR ======== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  cursor: none;
+}
+
+.cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: var(--titre1);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  mix-blend-mode: difference;
+}
+
+.cursor-trail {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 191, 255, 0.6) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(8px);
+}
+
+/* ======== BODY BASE ======== */
+body {
+  font-family: var(--police);
+  font-weight: normal;
+  width: 100%;
+  overflow-x: hidden;
+  background-image:
+    linear-gradient(rgba(10, 10, 10, 0.5), rgba(10, 10, 10, 0.5)),
+    url("../img/background-body.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+main {
+  padding: 2rem;
+  max-width: 1200px; /* Aligne le contenu au centre sur les très grands écrans */
+  margin: 0 auto;
+}
+
+/* ======== TYPOGRAPHIE ======== */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--titre1);
+  text-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+  margin-bottom: 40px; 
+}
+
+h1 {
+    margin-bottom: 0;
+}
+
+h2 {
+  font-size: var(--size-h2);
+  text-align: start;
+  margin-top: 3rem;
+  text-decoration: underline;
+  text-underline-offset: 10px;
+}
+
+span {
+  display: block;
+  width: 7rem;
+  height: 0.2rem;
+  background-color: var(--titre1);
+  border-radius: 1.6rem;
+  margin: 1rem 0 5rem;
+}
+
+p,
+a {
+  color: var(--texte);
+  cursor: none;
+  font-size: var(--size-p1); /* Applique la taille de paragraphe par défaut */
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ======== HEADER ======== */
+header {
+  background-color: var(--section2);
+  padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #00bfff, transparent);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  width: 500px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 70px;
+  right: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  list-style: none;
+  padding: 2rem 0;
+  opacity: 0;
+  transform: translateY(-20px) scale(0.9);
+  transition: all 1s ease;
+}
+
+.nav-menu:not(.active) {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 1s ease;
+  justify-content: end;
+  align-items: center;
+  background: rgba(255, 255, 255, 0);
+}
+
+.nav-menu.active {
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+  background: rgba(51, 51, 51, 0.25);
+  backdrop-filter: blur(20px);
+  border-radius: 0 0 0 16px;
+}
+
+a {
+  position: relative;
+  display: inline-block;
+  transition: all 0.3s ease-out;
+}
+
+a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: #00bfff;
+  width: 0;
+  transition: width 0.3s ease-out;
+}
+
+a:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* ======== BURGER ======== */
+.burger {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 0.5rem;
+}
+
+.bar {
+  width: 25px;
+  height: 2px;
+  margin: 0;
+  transition: 1s;
+  background-color: var(--titre1);
+}
+
+.burger.active .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger.active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.active .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (min-width: 768px) {
+  .navbar .nav-menu {
+    display: flex;
+    position: static;
+    gap: 2rem;
+    flex-direction: row;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    height: auto;
+    padding: 0 2rem;
+  }
+
+  .navbar .nav-menu.active {
+    gap: inherit;
+    justify-content: inherit;
+    align-items: inherit;
+    background-color: inherit;
+  }
+
+  .burger {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Typographies desktop harmonisées */
+  h1 {
+    font-size: 2.4rem;
+  }
+  h2 {
+    font-size: 3.2rem;
+  }
+  p {
+    font-size: 1.6rem;
+  }
+
+  .name {
+    width: 500px;
+  }
+
+  .nav-menu a {
+    color: white;
+    font-size: 1.6rem;
+  }
+}

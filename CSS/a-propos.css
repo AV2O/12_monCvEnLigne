@@ -1,0 +1,86 @@
+/* ==========================================================================
+   SECTION BIOGRAPHIE (Tous écrans / Base Mobile)
+   ========================================================================== */
+
+/* Ton conteneur principal */
+.bio-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    padding: 2rem; /* Plus adapté aux petits écrans de téléphones */
+}
+
+/* Style de tes blocs de texte (S'applique à TOUS les paragraphes par défaut) */
+.biographie p {
+    max-width: 65ch;        /* Confort visuel de lecture (~65 caractères) */
+    width: 100%;            
+    text-align: left;       /* Le texte démarre toujours à gauche */
+    margin-bottom: 2rem;
+    line-height: 1.7;
+    
+    /* Tes modifications de style conservées à 100% */
+    background-color: #000000;
+    border-left: 2px solid var(--titre1);
+    border-right: 2px solid var(--titre1);
+    padding: 3rem;
+    border-radius: 15px;
+}
+
+/* Style pour les titres de tes deux articles (Parcours et Passion) */
+.bio-bloc h3 {
+    font-size: 1.8rem;
+    color: var(--texte);
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE : TABLETTE (Écrans de plus de 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .bio-container {
+        padding: 40px; /* On agrandit un peu l'espace */
+    }
+
+    .bio-bloc h3 {
+        font-size: 2.2rem;
+    }
+
+    /* Activation de la magie CSS3 pour l'effet asymétrique */
+    .biographie p:nth-of-type(even) {
+        margin-left: auto;  /* Pousse le bloc pair à droite */
+        margin-right: 0;
+    }
+}
+
+
+/* ==========================================================================
+   RESPONSIVE : DESKTOP (Écrans de plus de 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+    .bio-container {
+        gap: 10rem;
+        padding: 50px; /* Tes 50px d'origine parfaits pour les grands écrans */
+        max-width: 1200px;
+        margin: 0 auto; /* Centre le conteneur global sur l'écran */
+    }
+
+    .bio-bloc h3 {
+        font-size: 2.5rem;
+        border-bottom: 1px dashed rgba(0, 212, 255, 0.3);
+        padding-bottom: 0.5rem;
+        display: inline-block;
+    }
+
+    .biographie p {
+        font-size: 1.6rem; /* Taille d'écriture idéale pour le format desktop */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Optionnel : Un léger effet au survol pour donner de la vie sur PC */
+    .biographie p:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 212, 255, 0.15);
+    }
+}

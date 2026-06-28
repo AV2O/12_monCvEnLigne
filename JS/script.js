@@ -2,11 +2,15 @@ const burger = document.getElementById('burger');
 const navMenu = document.querySelector('.nav-menu');
 
 burger.addEventListener('click', () => {
-  burger.classList.toggle('active');
-  navMenu.classList.toggle('active');
+    burger.classList.toggle('active');
+    navMenu.classList.toggle('active');
 });
 
-let menu = document.querySelector('.nav-menu');
-menu.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-menu.classList.add('active'); // Ouvre lent
-setTimeout(()=>menu.classList.remove('active'), 1000); // Ferme lent
+const cursor = document.querySelector('.cursor');
+const trail = document.querySelector('.cursor-trail');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  trail.style.left = e.clientX - 20 + 'px';
+  trail.style.top = e.clientY - 20 + 'px';
+});
