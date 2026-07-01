@@ -9,26 +9,25 @@
 
   /* Titres principaux (ex: H1 de la bannière d'accueil) */
   --fs-h1: clamp(2.25rem, 5vw + 1rem, 4rem);       /* Mobile: ~36px | Desktop: 64px */
-  
+   
   /* Grands Titres de section (ex: Tes H2 "Qui suis-je ?", "Compétences") */
   --fs-h2: clamp(1.75rem, 3vw + 1rem, 2.75rem);   /* Mobile: ~28px | Desktop: 44px */
-  
+   
   /* Sous-titres de catégories (ex: Tes H3 de catégories de compétences) */
   --fs-h3: clamp(1.4rem, 2vw + 1rem, 1.9rem);     /* Mobile: ~22px | Desktop: ~33px */
-  
+   
   /* Titres de cartes ou éléments (ex: Tes H4 de langages HTML5, PHP...) */
   --fs-h4: clamp(1.15rem, 1vw + 1rem, 1.35rem);   /* Mobile: ~18px | Desktop: ~21px */
-  
+   
   /* Texte de paragraphe standard (Le corps de ton texte dans "Qui suis-je ?") */
   --fs-body: clamp(1rem, 0.5vw + 0.9rem, 1.4rem); /* Mobile: 16px   | Desktop: 18.4px */
-  
+   
   /* Petits textes (ex: Mentions, dates de projets, boutons secondaires) */
   --fs-small: clamp(0.85rem, 0.3vw + 0.8rem, 0.95rem); /* Mobile: ~13.5px | Desktop: ~15px */
 
-
   /* ===== police ===== */
   --police: "Poppins", "Inter", system-ui, sans-serif;
-  font-size: 62.5%; /* Changé à 62.5% (exactement 10px pour faciliter les calculs) */
+  font-size: 62.5%; /* 10px pour faciliter les calculs */
 }
 
 /* ======== RESET ======== */
@@ -47,33 +46,6 @@ body {
   cursor: none;
 }
 
-.cursor {
-  position: fixed;
-  width: 12px;
-  height: 12px;
-  background: var(--titre1);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
-  mix-blend-mode: difference;
-}
-
-.cursor-trail {
-  position: fixed;
-  width: 40px;
-  height: 40px;
-  background: radial-gradient(
-    circle,
-    rgba(0, 191, 255, 0.6) 0%,
-    transparent 70%
-  );
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  filter: blur(8px);
-}
-
 /* ======== BODY BASE ======== */
 body {
   font-family: var(--police);
@@ -90,26 +62,24 @@ body {
 
 main {
   padding: 2rem;
-  max-width: 1200px; /* Aligne le contenu au centre sur les très grands écrans */
+  max-width: 1200px; 
   margin: 0 auto;
 }
 
 /* ======== TYPOGRAPHIE ======== */
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
   color: var(--titre1);
   text-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
   margin-bottom: 40px; 
 }
 
 h1 {
-    margin-bottom: 0;
+  font-size: var(--fs-h2);
+  margin-bottom: 0;
 }
 
 h2 {
-  font-size: var(--size-h2);
+  font-size: var(--fs-h2); /* Corrigé avec ta variable de la racine */
   text-align: start;
   margin-top: 3rem;
   text-decoration: underline;
@@ -125,11 +95,10 @@ span {
   margin: 1rem 0 5rem;
 }
 
-p,
-a {
+p, a {
   color: var(--texte);
   cursor: none;
-  font-size: var(--size-p1); /* Applique la taille de paragraphe par défaut */
+  font-size: var(--fs-body); /* Corrigé avec ta variable de la racine */
 }
 
 a {
@@ -138,12 +107,11 @@ a {
 
 /* ======== HEADER ======== */
 header {
-  background-color: var(--section2);
+  background-color: rgba(10, 10, 10, 0.4);
   padding: 1rem;
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: rgba(10, 10, 10, 0.4);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -162,7 +130,7 @@ header::after {
   display: flex;
   flex-direction: column;
   text-align: start;
-  width: 500px;
+  max-width: 100%;
 }
 
 .navbar {
@@ -174,47 +142,46 @@ header::after {
   margin: 0 auto;
 }
 
+/* 📱 ÉTAT DE BASE DU MENU (MOBILE & TABLETTE - FERMÉ) */
 .nav-menu {
   display: flex;
   flex-direction: column;
-  position: absolute;
-  top: 70px;
-  right: 0;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-  list-style: none;
-  padding: 2rem 0;
-  opacity: 0;
-  transform: translateY(-20px) scale(0.9);
-  transition: all 1s ease;
-}
-
-.nav-menu:not(.active) {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  transition: all 1s ease;
-  justify-content: end;
-  align-items: center;
-  background: rgba(255, 255, 255, 0);
-}
-
-.nav-menu.active {
-  display: flex;
-  flex-direction: column;
-  width: 70%;
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0) scale(1);
-  gap: 2rem;
   justify-content: center;
   align-items: center;
-  background: rgba(51, 51, 51, 0.25);
+  gap: 4rem;
+  
+  position: fixed; 
+  top: 75px;       
+  right: 0;
+  width: 70%;
+  height: calc(100vh - 75px);
+  
+  background: rgba(10, 10, 10, 0.95);
   backdrop-filter: blur(20px);
-  border-radius: 0 0 0 16px;
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: -4px 10px 30px rgba(0, 0, 0, 0.5);
+  list-style: none;
+  
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none; 
+  transform: translateX(100%); 
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* 🟢 ÉTAT OUVERT (MOBILE & TABLETTE) */
+.nav-menu.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto; 
+  transform: translateX(0);
+}
+
+.nav-menu a {
+  font-size: var(--fs-h3); /* Plus lisible sur les menus mobiles/tablettes */
+}
+
+/* ======== LIENS & ANIMATIONS ======== */
 a {
   position: relative;
   display: inline-block;
@@ -240,19 +207,20 @@ a:hover::after {
   width: 100%;
 }
 
-/* ======== BURGER ======== */
+/* ======== BURGER (VISIBLE SUR MOBILE & TABLETTE) ======== */
 .burger {
   display: flex;
   flex-direction: column;
   cursor: pointer;
   gap: 0.5rem;
+  z-index: 1001;
 }
 
 .bar {
   width: 25px;
   height: 2px;
   margin: 0;
-  transition: 1s;
+  transition: 0.4s ease; /* Plus fluide à 0.4s */
   background-color: var(--titre1);
 }
 
@@ -268,50 +236,62 @@ a:hover::after {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (min-width: 768px) {
-  .navbar .nav-menu {
-    display: flex;
-    position: static;
-    gap: 2rem;
-    flex-direction: row;
-    background: none;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    height: auto;
-    padding: 0 2rem;
-  }
-
-  .navbar .nav-menu.active {
-    gap: inherit;
-    justify-content: inherit;
-    align-items: inherit;
-    background-color: inherit;
-  }
-
+/* ======== 🖥️ DESKTOP (A PARTIR DE 1024px) ======== */
+@media (min-width: 1024px) {
+  /* Masquer le burger */
   .burger {
     display: none;
   }
-}
 
-@media (min-width: 1024px) {
-  /* Typographies desktop harmonisées */
-  h1 {
-    font-size: 2.4rem;
-  }
-  h2 {
-    font-size: 3.2rem;
-  }
-  p {
-    font-size: 1.6rem;
-  }
-
-  .name {
-    width: 500px;
+  /* Réinitialisation complète du menu pour le mettre en ligne */
+  .nav-menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    gap: 3.5rem; /* Un bon espace (gap) propre entre tes liens */
+    width: auto;
+    height: auto;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    padding: 0;
+    transition: none;
   }
 
   .nav-menu a {
-    color: white;
-    font-size: 1.6rem;
+    font-size: var(--fs-h4); /* Taille adaptée pour le desktop */
+  }
+
+  /* --- Gestion du custom cursor uniquement sur Desktop --- */
+  .cursor {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: var(--titre1);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    mix-blend-mode: difference;
+  }
+
+  .cursor-trail {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(
+      circle,
+      rgba(0, 191, 255, 0.6) 0%,
+      transparent 70%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: blur(8px);
   }
 }

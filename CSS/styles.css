@@ -134,16 +134,20 @@
 }
 
 .accordion-header .icon {
-  width: 12px;
-  height: 12px;
+  width: 10px;            
+  height: 10px;             
   border-right: 2px solid var(--titre1);
   border-bottom: 2px solid var(--titre1);
-  transform: rotate(45deg);
+  background: none; 
+  border-radius: 0; 
+  transform: rotate(45deg); 
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  margin-right: 0.75rem;
+  margin : auto 0.75rem;
   flex-shrink: 0;
+  
 }
 
+/* 🔄 Quand l'accordéon est ouvert (Le V se retourne vers le haut) */
 .accordion-item.active .accordion-header .icon {
   transform: rotate(-135deg);
 }
@@ -317,7 +321,7 @@
 }
 
 /* ==========================================================================
-   SECTION GALERIE : MOBILE FIRST
+   SECTION GALERIE : MOBILE FIRST (Défilement Horizontal)
    ========================================================================== */
 
 .gallery-section {
@@ -333,8 +337,6 @@
 .gallery-section:target {
   height: auto;
   min-height: auto;
-  overflow-y: auto;
-  scroll-behavior: smooth;
 }
 
 .gallery-section h2 {
@@ -345,21 +347,33 @@
   color: var(--titre1);
 }
 
-/* Grille - 1 colonne sur mobile */
+/* 📱 Sur mobile : Transformation en conteneur horizontal */
 .gallery-grid {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  overflow-x: auto;         /* Active le scroll horizontal */
+  scroll-snap-type: x mandatory; /* Rend le défilement fluide et calé par image */
   gap: 1.2rem;
   width: 100%;
+  padding-bottom: 1rem;
+  margin-top: 40px;     /* Espace pour éviter de couper les ombres ou bordures */
 }
 
+/* Optionnel : Masquer la barre de défilement moche sur mobile si tu veux
+.gallery-grid::-webkit-scrollbar {
+  display: none;
+} */
+
+/* Ajustement des cartes pour le mode horizontal mobile */
 .photo-cv {
   position: relative;
   margin: 0;
   padding: 0;
   overflow: hidden;
   border-radius: 1rem;
-  height: 200px;
+  height: 280px;
+  min-width: 280px;         /* 💡 Important : Donne une largeur fixe aux images sur mobile */
+  flex-shrink: 0;           /* Empêche les images de s'écraser */
+  scroll-snap-align: center;/* Cale l'image au centre de l'écran lors du défilement */
   border-top: var(--titre1) solid 1px;
   border-bottom: var(--titre1) solid 1px;
 }
@@ -392,6 +406,49 @@
 
 .photo-cv:hover figcaption {
   transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   RESPONSIVE : TABLETTE & PC (Retour au mode Grid)
+   ========================================================================== */
+
+/* 💻 À partir des tablettes (écrans supérieurs à 768px) */
+@media (min-width: 768px) {
+  .gallery-section {
+    max-width: 1200px;
+    padding: 3rem 1rem;
+  }
+
+  /* 🎯 On repasse en grille classique */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur tablette */
+    overflow-x: visible;                  /* Désactive le scroll horizontal */
+    padding-bottom: 0;
+  }
+
+  .photo-cv {
+    min-width: auto; /* Supprime la largeur forcée du mobile */
+  }
+}
+
+/* 🖥️ Pour les PC (écrans supérieurs à 1024px) */
+@media (min-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 colonnes sur PC */
+  }
+
+  /* Ton effet pour tout voir d'un coup au clic sur PC */
+  .gallery-section:target {
+    height: calc(100vh - 90px);
+    min-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+
+  .photo-cv {
+    height: 200px; /* Version compacte PC */
+  }
 }
 
 /* ==========================================================================
@@ -539,6 +596,7 @@
 
   /* Grille : 2 colonnes sur tablette */
   .gallery-grid {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
   }
@@ -719,7 +777,6 @@
   margin: 0 auto;
   padding: 2rem 1rem;
   scroll-margin-top: 90px;
-  background: linear-gradient(135deg, rgba(0, 191, 255, 0.05) 0%, rgba(20, 64, 73, 0.05) 100%);
 }
 
 .contact-container {
@@ -740,7 +797,7 @@
 .contact-content {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 4rem;
 }
 
 /* ===== FORMULAIRE DE CONTACT ===== */
@@ -769,8 +826,7 @@
   width: 100%;
   padding: 0.75rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-top: 1px solid var(--titre1);
-  border-bottom: 1px solid var(--titre1);
+  border: 1px solid var(--titre1);
   background-color: var(--section2);
   color: var(--texte);
   font-size: var(--fs-body);
@@ -794,7 +850,7 @@
 }
 
 .btn-submit {
-  align-self: flex-start;
+  align-self: center;
   padding: 0.75rem 2rem;
   background: linear-gradient(135deg, var(--titre1) 0%, #0099cc 100%);
   color: white;
