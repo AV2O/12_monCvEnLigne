@@ -763,13 +763,13 @@ body.carrousel-zoom-actif .ecran-pc {
 .btn-jeu:hover,.btn-jeu:focus-visible{background:rgba(0,212,255,.22);transform:translateY(-2px)}
 @media (prefers-reduced-motion:reduce){.jeu-cible{animation:none}.btn-jeu{transition:none}}
 
-/* ===== GALERIE : TOURNIQUET 3D (six images) ===== */
+/* ===== GALERIE : TOURNIQUET 3D (six images, dos de carte visible) ===== */
 .gallery-section .gallery-grid { display: none; }
 .tourniquet-scene {
-  --tourniquet-rayon: 205px;
-  --tourniquet-carte: min(58vw, 230px);
+  --tourniquet-rayon: 190px;
+  --tourniquet-carte: min(48vw, 195px);
   position: relative;
-  height: 360px;
+  height: 320px;
   margin: 1rem auto 0;
   perspective: 1200px;
   overflow: visible;
@@ -782,7 +782,7 @@ body.carrousel-zoom-actif .ecran-pc {
   inset: 0;
   margin: auto;
   width: var(--tourniquet-carte);
-  height: 270px;
+  height: 230px;
   top: 50%;
   translate: 0 -50%;
   transform-style: preserve-3d;
@@ -792,6 +792,18 @@ body.carrousel-zoom-actif .ecran-pc {
   position: absolute;
   inset: 0;
   margin: 0;
+  transform-style: preserve-3d;
+}
+.tourniquet-carte:nth-child(1) { transform: rotateY(0deg) translateZ(var(--tourniquet-rayon)); }
+.tourniquet-carte:nth-child(2) { transform: rotateY(60deg) translateZ(var(--tourniquet-rayon)); }
+.tourniquet-carte:nth-child(3) { transform: rotateY(120deg) translateZ(var(--tourniquet-rayon)); }
+.tourniquet-carte:nth-child(4) { transform: rotateY(180deg) translateZ(var(--tourniquet-rayon)); }
+.tourniquet-carte:nth-child(5) { transform: rotateY(240deg) translateZ(var(--tourniquet-rayon)); }
+.tourniquet-carte:nth-child(6) { transform: rotateY(300deg) translateZ(var(--tourniquet-rayon)); }
+/* Chaque carte a un devant et un dos : celles de derriere montrent leur dos */
+.tourniquet-face {
+  position: absolute;
+  inset: 0;
   border: 2px solid rgba(0, 212, 255, 0.65);
   border-radius: 16px;
   overflow: hidden;
@@ -800,13 +812,52 @@ body.carrousel-zoom-actif .ecran-pc {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.tourniquet-carte:nth-child(1) { transform: rotateY(0deg) translateZ(var(--tourniquet-rayon)); }
-.tourniquet-carte:nth-child(2) { transform: rotateY(60deg) translateZ(var(--tourniquet-rayon)); }
-.tourniquet-carte:nth-child(3) { transform: rotateY(120deg) translateZ(var(--tourniquet-rayon)); }
-.tourniquet-carte:nth-child(4) { transform: rotateY(180deg) translateZ(var(--tourniquet-rayon)); }
-.tourniquet-carte:nth-child(5) { transform: rotateY(240deg) translateZ(var(--tourniquet-rayon)); }
-.tourniquet-carte:nth-child(6) { transform: rotateY(300deg) translateZ(var(--tourniquet-rayon)); }
-.tourniquet-carte img {
+.tourniquet-dos {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1rem;
+  box-sizing: border-box;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 32%, rgba(0, 212, 255, 0.28), rgba(0, 212, 255, 0) 62%),
+    linear-gradient(160deg, #07141d 0%, #02070b 55%, #04121c 100%);
+}
+.tourniquet-dos-logo {
+  display: block;
+  width: 46%;
+  max-width: 110px;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.65));
+}
+.tourniquet-dos-nom {
+  margin: 0;
+  color: #dff8ff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 14px rgba(0, 212, 255, 0.8);
+}
+.tourniquet-dos-ligne {
+  width: 62%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0), #00d4ff, rgba(0, 212, 255, 0));
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+}
+.tourniquet-dos-sous {
+  margin: 0;
+  color: #9fd8e8;
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.tourniquet-devant img {
   display: block;
   width: 100%;
   height: calc(100% - 42px);
@@ -814,7 +865,7 @@ body.carrousel-zoom-actif .ecran-pc {
   user-select: none;
   -webkit-user-drag: none;
 }
-.tourniquet-carte figcaption {
+.tourniquet-devant figcaption {
   height: 42px;
   display: flex;
   align-items: center;
@@ -848,12 +899,12 @@ body.carrousel-zoom-actif .ecran-pc {
 }
 .tourniquet-aide { color: #9fd8e8; font-size: 0.9rem; margin: 0; }
 @media (min-width: 768px) {
-  .tourniquet-scene { --tourniquet-rayon: 330px; --tourniquet-carte: 280px; height: 430px; }
-  .tourniquet { height: 320px; }
+  .tourniquet-scene { --tourniquet-rayon: 300px; --tourniquet-carte: 240px; height: 380px; }
+  .tourniquet { height: 280px; }
 }
 @media (min-width: 1024px) {
-  .tourniquet-scene { --tourniquet-rayon: 430px; --tourniquet-carte: 320px; height: 480px; }
-  .tourniquet { height: 360px; }
+  .tourniquet-scene { --tourniquet-rayon: 385px; --tourniquet-carte: 270px; height: 430px; }
+  .tourniquet { height: 315px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tourniquet-btn { transition: none; }
