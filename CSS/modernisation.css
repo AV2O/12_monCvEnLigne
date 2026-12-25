@@ -1,0 +1,506 @@
+/* ==========================================================================
+   MODERNISATION - MOBILE FIRST
+   Héros dynamique, écran de PC, révélations au scroll, compétences compactes
+   Même esprit que styles.css / layout.css : noir, cyan --titre1, Poppins/Inter
+   Breakpoints existants : tablette 768px, desktop 1024px, large 1440px
+   ========================================================================== */
+
+/* ==========================================================================
+   SECTION HÉROS : MOBILE FIRST
+   ========================================================================== */
+
+.hero {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 3rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  text-align: center;
+  position: relative;
+}
+
+/* Halo cyan derrière le héros, sans changer le fond du site */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 45% at 50% 30%,
+    rgba(0, 212, 255, 0.14) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.hero-texte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+}
+
+.hero-badge {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.5rem 1.4rem;
+  border: 1px solid rgba(0, 212, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(0, 212, 255, 0.08);
+  color: var(--titre1);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.hero-nom {
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+  margin: 0;
+  color: var(--texte);
+  text-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+}
+
+.hero-nom .hero-nom-accent {
+  display: inline;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--titre1);
+}
+
+/* Titre animé : les mots défilent en fondu (voir JS/modernisation.js) */
+.hero-titre {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--texte);
+  margin: 0;
+  min-height: 1.4em;
+}
+
+.hero-mot {
+  display: inline;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--titre1);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hero-mot.mot-sort {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.hero-accroche {
+  max-width: 55ch;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.hero-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+}
+
+.btn-hero {
+  display: inline-block;
+  padding: 1.1rem 2.4rem;
+  border-radius: 999px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-hero::after {
+  display: none;
+}
+
+.btn-hero-plein {
+  background: linear-gradient(135deg, #00d4ff, #0088cc);
+  color: #001018;
+  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.35);
+}
+
+.btn-hero-contour {
+  border: 1px solid var(--titre1);
+  color: var(--titre1);
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.btn-hero:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 212, 255, 0.4);
+}
+
+/* ==========================================================================
+   ÉCRAN DE PC : MOBILE FIRST
+   ========================================================================== */
+
+.hero-ecran-zone {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  perspective: 1200px;
+}
+
+.ecran-pc {
+  position: relative;
+  border-radius: 1.2rem;
+  padding: 0.8rem 0.8rem 0;
+  background: linear-gradient(160deg, #1c1c1c, #050505);
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.65),
+    0 0 40px rgba(0, 212, 255, 0.18);
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+/* Barre du navigateur */
+.ecran-barre {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.6rem 0.9rem;
+}
+
+.ecran-point {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ecran-point-rouge { background: #ff5f57; }
+.ecran-point-jaune { background: #febc2e; }
+.ecran-point-vert { background: #28c840; }
+
+.ecran-adresse {
+  flex: 1;
+  margin-left: 0.6rem;
+  padding: 0.35rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--fs-small);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Zone d'affichage du carrousel */
+.ecran-affichage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Reflet vitré sur l'écran */
+.ecran-affichage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.02) 35%,
+    transparent 55%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ecran-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  pointer-events: none;
+}
+
+.ecran-slide.slide-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.ecran-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Voile bas + légende du projet affiché */
+.ecran-legende {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 2.2rem 1.4rem 1.2rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+  text-align: left;
+}
+
+.ecran-legende h3 {
+  margin: 0 0 0.3rem;
+  font-size: var(--fs-h4);
+  color: var(--texte);
+  text-shadow: none;
+}
+
+.ecran-legende p {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--titre1);
+}
+
+/* Pied de l'écran : points de navigation */
+.ecran-pied {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.1rem 0 1.3rem;
+}
+
+.ecran-nav-point {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.ecran-nav-point.point-actif {
+  width: 28px;
+  background: var(--titre1);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.7);
+}
+
+/* Badges flottants autour de l'écran */
+.badge-flottant {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.88);
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  color: var(--texte);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  animation: flottement 5s ease-in-out infinite;
+}
+
+.badge-flottant img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.badge-php {
+  top: -1.4rem;
+  left: -0.4rem;
+}
+
+.badge-laravel {
+  top: 38%;
+  right: -0.6rem;
+  animation-delay: 1.2s;
+}
+
+.badge-docker {
+  bottom: 2.2rem;
+  left: -0.6rem;
+  animation-delay: 2.4s;
+}
+
+@keyframes flottement {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ==========================================================================
+   RÉVÉLATIONS AU SCROLL (classes ajoutées par JS/modernisation.js)
+   Sans JavaScript, rien n'est masqué : le contenu reste visible.
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cascade pour les cartes d'une même grille */
+.cards .barre.reveal:nth-child(2) { transition-delay: 0.08s; }
+.cards .barre.reveal:nth-child(3) { transition-delay: 0.16s; }
+.cards .barre.reveal:nth-child(4) { transition-delay: 0.24s; }
+.cards .barre.reveal:nth-child(5) { transition-delay: 0.32s; }
+.cards .barre.reveal:nth-child(6) { transition-delay: 0.4s; }
+
+/* ==========================================================================
+   COMPÉTENCES PLUS COMPACTES : MOBILE FIRST
+   2 tuiles par ligne sur mobile au lieu de grandes cartes pleine largeur
+   ========================================================================== */
+
+.cards {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 1.2rem 0.2rem 1.6rem;
+}
+
+.barre {
+  padding: 1.4rem 0.8rem;
+  gap: 0.7rem;
+}
+
+.skill-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.barre h4 {
+  font-size: var(--fs-small);
+}
+
+/* ==========================================================================
+   RESPONSIVE : TABLETTE (768px et plus) - même breakpoint que styles.css
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 4rem 1.5rem 3rem;
+    gap: 4rem;
+  }
+
+  .hero-ecran-zone {
+    max-width: 640px;
+  }
+
+  .badge-php { left: -2rem; }
+  .badge-laravel { right: -2rem; }
+  .badge-docker { left: -2.4rem; }
+
+  /* Compétences : 3 tuiles par ligne sur tablette */
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+  }
+
+  .skill-icon {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE : DESKTOP (1024px et plus) - même breakpoint que styles.css
+   Héros en deux colonnes : texte à gauche, écran de PC à droite
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .hero {
+    max-width: 1200px;
+    padding: 5rem 2rem 4rem;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 5rem;
+  }
+
+  .hero-texte {
+    flex: 1;
+    align-items: flex-start;
+  }
+
+  .hero-boutons {
+    justify-content: flex-start;
+  }
+
+  .hero-ecran-zone {
+    flex: 1.1;
+    max-width: 620px;
+  }
+
+  /* Compétences : 5 tuiles par ligne sur desktop */
+  .cards {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.6rem;
+  }
+
+  .barre {
+    padding: 1.8rem 1rem;
+  }
+
+  .skill-icon {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE : LARGE DESKTOP (1440px et plus)
+   ========================================================================== */
+
+@media (min-width: 1440px) {
+  .hero {
+    max-width: 1400px;
+    padding: 6rem 3rem 5rem;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITÉ : animations réduites si l'utilisateur le demande
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-flottant {
+    animation: none;
+  }
+
+  .hero-mot,
+  .ecran-slide,
+  .ecran-pc,
+  .btn-hero {
+    transition: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
