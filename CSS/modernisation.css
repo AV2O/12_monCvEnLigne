@@ -136,8 +136,10 @@ header {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2.2rem;
+  gap: 1.6rem;
   width: 100%;
+  padding: 1.5rem 0;
+  box-sizing: border-box;
 }
 
 .hero-badge {
@@ -209,7 +211,7 @@ header {
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.4rem;
-  margin-top: 1.2rem;
+  margin-top: 0.6rem;
 }
 
 .btn-hero {
@@ -463,7 +465,8 @@ header {
   }
 
   .hero-texte {
-    gap: 2.8rem;
+    gap: 2rem;
+    padding: 2rem 0;
   }
 
   .hero-ecran-zone {
@@ -501,15 +504,15 @@ header {
     gap: 5rem;
   }
 
-  /* Colonne texte répartie sur à peu près la même hauteur que
-     l'écran/carrousel à côté : badge en haut, boutons en bas,
-     espace distribué entre les éléments */
+  /* Colonne texte centrée verticalement à la hauteur du carrousel,
+     avec un padding en haut et en bas : pas collée aux bords */
   .hero-texte {
     flex: 1;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: 3rem;
+    justify-content: center;
+    gap: 2.2rem;
     min-height: 41rem;
+    padding: 3rem 0;
   }
 
   .hero-boutons {
@@ -547,10 +550,11 @@ header {
     padding: 3rem;
   }
 
-  /* Écran plus grand, colonne texte alignée sur sa hauteur */
+  /* Écran plus grand, texte centré à sa hauteur avec padding */
   .hero-texte {
-    gap: 3.4rem;
+    gap: 2.6rem;
     min-height: 45rem;
+    padding: 3.5rem 0;
   }
 }
 
