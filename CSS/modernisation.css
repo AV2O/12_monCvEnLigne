@@ -585,9 +585,10 @@ header {
   }
 }
 
-/* Logo header : couronne + AV2O & Cie centré, AV2O un peu plus petit que la couronne, rien de coupé, header 120px */
+/* Logo header TRANSPARENT (aucun fond noir) : couronne + AV2O & Cie centré sur l'axe de la couronne, surlignage + Développeur Web, header 120px */
 .brand-logo { margin: 0; line-height: 0; display: flex; align-items: center; justify-content: center; }
 .brand-logo img {
+  background: transparent;
   height: 100px;
   width: auto;
   max-width: 72vw;
