@@ -101,14 +101,20 @@ header {
 .hero {
   width: 100%;
   max-width: 100%;
+  /* Toute la hauteur du viewport, moins le header sticky de 120px
+     et le padding haut de main (2rem = 20px) :
+     on ne voit pas le début de « Qui suis-je ? » */
+  min-height: calc(100dvh - 120px - 2rem);
   margin: 0 auto;
-  padding: 4rem 1rem 3rem;
+  padding: 2rem 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4.5rem;
+  justify-content: center;
+  gap: 2.8rem;
   text-align: center;
   position: relative;
+  box-sizing: border-box;
 }
 
 /* Halo cyan derrière le héros, sans changer le fond du site */
@@ -129,7 +135,7 @@ header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.9rem;
+  gap: 1.4rem;
   width: 100%;
 }
 
@@ -202,7 +208,7 @@ header {
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.4rem;
-  margin-top: 1.8rem;
+  margin-top: 0.8rem;
 }
 
 .btn-hero {
@@ -262,6 +268,29 @@ header {
   transition: transform 0.25s ease-out;
   will-change: transform;
 }
+
+/* Petite bande fenêtre Mac : trois points rouge/jaune/vert en haut à gauche */
+.ecran-barre-mac {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.2rem 0.4rem 0.9rem;
+}
+
+/* Neutralise la règle globale « span » de layout.css pour les points */
+.ecran-barre-mac .point-mac {
+  display: block;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.ecran-barre-mac .point-rouge { background: #ff5f57; }
+.ecran-barre-mac .point-jaune { background: #febc2e; }
+.ecran-barre-mac .point-vert { background: #28c840; }
 
 /* Zone d'affichage du carrousel */
 .ecran-affichage {
@@ -428,8 +457,8 @@ header {
   }
 
   .hero {
-    padding: 4rem 1.5rem 3rem;
-    gap: 4rem;
+    padding: 3rem 1.5rem;
+    gap: 3.5rem;
   }
 
   .hero-ecran-zone {
@@ -460,7 +489,7 @@ header {
 @media (min-width: 1024px) {
   .hero {
     max-width: 1200px;
-    padding: 5rem 2rem 4rem;
+    padding: 3rem 2rem;
     flex-direction: row;
     align-items: center;
     text-align: left;
@@ -504,7 +533,7 @@ header {
 @media (min-width: 1440px) {
   .hero {
     max-width: 1400px;
-    padding: 6rem 3rem 5rem;
+    padding: 3rem;
   }
 }
 
