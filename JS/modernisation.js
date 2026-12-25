@@ -37,6 +37,20 @@ document.addEventListener("DOMContentLoaded", () => {
   let indexSlide = 0;
   let minuteurCarrousel = null;
 
+  const videoSlide = document.querySelector(".ecran-video");
+  let survolOuFocus = false;
+
+  const gererVideo = () => {
+    if (!videoSlide) return;
+    const slideVideoActive =
+      slides[indexSlide] && slides[indexSlide].contains(videoSlide);
+    if (slideVideoActive && !survolOuFocus && !mouvementReduit && !document.hidden) {
+      videoSlide.play().catch(() => {});
+    } else {
+      videoSlide.pause();
+    }
+  };
+
   const afficherSlide = (index) => {
     indexSlide = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
@@ -47,11 +61,22 @@ document.addEventListener("DOMContentLoaded", () => {
       point.classList.toggle("point-actif", i === indexSlide);
       point.setAttribute("aria-current", i === indexSlide ? "true" : "false");
     });
+    gererVideo();
   };
 
   const demarrerCarrousel = () => {
     if (mouvementReduit || slides.length < 2 || minuteurCarrousel) return;
-    minuteurCarrousel = setInterval(() => afficherSlide(indexSlide + 1), 3800);
+    // La slide vidéo CaptainHook reste affichée le temps de la regarder :
+    // pas d'avance automatique pendant qu'elle est active, les points
+    // permettent de passer aux autres projets.
+    if (videoSlide && slides[indexSlide] && slides[indexSlide].contains(videoSlide)) return;
+    minuteurCarrousel = setInterval(() => {
+      afficherSlide(indexSlide + 1);
+      // Arrivé sur la slide vidéo : on arrête l'avance automatique
+      if (videoSlide && slides[indexSlide] && slides[indexSlide].contains(videoSlide)) {
+        arreterCarrousel();
+      }
+    }, 3800);
   };
 
   const arreterCarrousel = () => {
@@ -59,16 +84,37 @@ document.addEventListener("DOMContentLoaded", () => {
     minuteurCarrousel = null;
   };
 
+  if (videoSlide && mouvementReduit) {
+    videoSlide.removeAttribute("autoplay");
+    videoSlide.pause();
+  }
+
   if (slides.length > 0) {
     afficherSlide(0);
     demarrerCarrousel();
 
     // Pause au survol et au focus clavier, reprise ensuite
     if (zoneEcran) {
-      zoneEcran.addEventListener("mouseenter", arreterCarrousel);
-      zoneEcran.addEventListener("mouseleave", demarrerCarrousel);
-      zoneEcran.addEventListener("focusin", arreterCarrousel);
-      zoneEcran.addEventListener("focusout", demarrerCarrousel);
+      zoneEcran.addEventListener("mouseenter", () => {
+        survolOuFocus = true;
+        arreterCarrousel();
+        gererVideo();
+      });
+      zoneEcran.addEventListener("mouseleave", () => {
+        survolOuFocus = false;
+        demarrerCarrousel();
+        gererVideo();
+      });
+      zoneEcran.addEventListener("focusin", () => {
+        survolOuFocus = true;
+        arreterCarrousel();
+        gererVideo();
+      });
+      zoneEcran.addEventListener("focusout", () => {
+        survolOuFocus = false;
+        demarrerCarrousel();
+        gererVideo();
+      });
     }
 
     points.forEach((point, i) => {
@@ -87,6 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         demarrerCarrousel();
       }
+      gererVideo();
     });
   }
 
