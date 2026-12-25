@@ -688,3 +688,61 @@ header {
     padding: 5rem 2rem;
   }
 }
+
+/* ==========================================================================
+   CARROUSEL ZOOMÉ AU SURVOL (souris uniquement, classe posée par le JS)
+   Centré dans le viewport hors header (120px), 55px en haut et en bas,
+   tout le reste flouté et assombri derrière.
+   ========================================================================== */
+
+.carrousel-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+body.carrousel-zoom-actif .carrousel-voile {
+  opacity: 1;
+}
+
+.hero-ecran-zone {
+  transition: width 0.35s ease, height 0.35s ease, top 0.35s ease, left 0.35s ease;
+}
+
+body.carrousel-zoom-actif .hero-ecran-zone {
+  position: fixed;
+  z-index: 900;
+  top: calc(120px + 55px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100vw - 110px));
+  max-width: none;
+  height: calc(100dvh - 120px - 110px);
+  margin: 0;
+}
+
+body.carrousel-zoom-actif .ecran-pc {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transform: none !important;
+}
+
+body.carrousel-zoom-actif .ecran-affichage {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrousel-voile,
+  .hero-ecran-zone {
+    transition: none;
+  }
+}

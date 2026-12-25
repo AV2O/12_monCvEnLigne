@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const gererVideo = () => {
     videosSlides.forEach((video) => {
       const active = slides[indexSlide] && slides[indexSlide].contains(video);
-      if (active && !survolOuFocus && !mouvementReduit && !document.hidden) {
+      if (active && !mouvementReduit && !document.hidden) {
         video.muted = true;
         const lecture = video.play();
         if (lecture) lecture.catch(() => {});
@@ -111,15 +111,28 @@ document.addEventListener("DOMContentLoaded", () => {
     afficherSlide(0);
     demarrerCarrousel();
 
-    // Pause au survol et au focus clavier, reprise ensuite
+    // Survol souris : zoom centré hors header, fond flouté (voir CSS),
+    // défilement automatique en pause mais vidéo en lecture.
+    // Pas de zoom au tactile : pointeur fin uniquement.
+    const voile = document.createElement("div");
+    voile.className = "carrousel-voile";
+    voile.setAttribute("aria-hidden", "true");
+    document.body.appendChild(voile);
+    const sourisFine = window.matchMedia("(hover: hover) and (pointer: fine)");
     if (zoneEcran) {
       zoneEcran.addEventListener("mouseenter", () => {
         survolOuFocus = true;
         arreterCarrousel();
+        if (sourisFine.matches) {
+          document.body.classList.add("carrousel-zoom-actif");
+          const ecranZoom = zoneEcran.querySelector(".ecran-pc");
+          if (ecranZoom) ecranZoom.style.transform = "";
+        }
         gererVideo();
       });
       zoneEcran.addEventListener("mouseleave", () => {
         survolOuFocus = false;
+        document.body.classList.remove("carrousel-zoom-actif");
         demarrerCarrousel();
         gererVideo();
       });
@@ -162,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (ecran && zoneEcran && pointeurFin && !mouvementReduit) {
     zoneEcran.addEventListener("mousemove", (evenement) => {
-      if (!grandEcran.matches) return;
+      if (!grandEcran.matches || document.body.classList.contains("carrousel-zoom-actif")) return;
       const rect = zoneEcran.getBoundingClientRect();
       const x = (evenement.clientX - rect.left) / rect.width - 0.5;
       const y = (evenement.clientY - rect.top) / rect.height - 0.5;
