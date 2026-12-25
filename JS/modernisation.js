@@ -42,16 +42,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const slideVideoActive = () =>
     slides[indexSlide] && slides[indexSlide].querySelector(".ecran-video");
+  // Certains navigateurs n'appliquent l'autoplay muet que si muted est
+  // aussi posé en JS avant play() : on le force ici.
+  videosSlides.forEach((video) => {
+    video.muted = true;
+    video.playsInline = true;
+    // Si la vidéo n'était pas encore prête au premier play(), on réessaie
+    // dès qu'elle peut démarrer, sinon le poster reste affiché.
+  });
   const gererVideo = () => {
     videosSlides.forEach((video) => {
       const active = slides[indexSlide] && slides[indexSlide].contains(video);
       if (active && !survolOuFocus && !mouvementReduit && !document.hidden) {
-        video.play().catch(() => {});
+        video.muted = true;
+        const lecture = video.play();
+        if (lecture) lecture.catch(() => {});
       } else {
         video.pause();
       }
     });
   };
+
+  videosSlides.forEach((video) => {
+    video.addEventListener("canplay", () => gererVideo());
+  });
 
   const afficherSlide = (index) => {
     indexSlide = (index + slides.length) % slides.length;
