@@ -241,3 +241,71 @@ document.addEventListener("DOMContentLoaded", () => {
 
   elementsAReveler.forEach((element) => observateur.observe(element));
 });
+
+/* ===== GALERIE : TOURNIQUET 3D ===== */
+document.addEventListener("DOMContentLoaded", () => {
+  const scene = document.getElementById("tourniquet-scene");
+  const anneau = document.getElementById("tourniquet");
+  if (!scene || !anneau) return;
+
+  const mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let angle = 0;
+  let cible = null;
+  let enPause = false;
+  let glissement = null;
+  let dernierTemps = null;
+
+  const appliquer = () => {
+    anneau.style.transform = "rotateY(" + angle.toFixed(2) + "deg)";
+  };
+  appliquer();
+
+  const boucle = (temps) => {
+    if (dernierTemps === null) dernierTemps = temps;
+    const delta = Math.min(temps - dernierTemps, 50);
+    dernierTemps = temps;
+    if (cible !== null) {
+      const ecart = cible - angle;
+      angle += ecart * Math.min(1, delta / 220);
+      if (Math.abs(ecart) < 0.05) { angle = cible; cible = null; }
+      appliquer();
+    } else if (!enPause && !glissement && !mouvementReduit) {
+      angle -= delta * 0.012; /* rotation lente */
+      appliquer();
+    }
+    requestAnimationFrame(boucle);
+  };
+  requestAnimationFrame(boucle);
+
+  scene.addEventListener("mouseenter", () => { enPause = true; });
+  scene.addEventListener("mouseleave", () => { enPause = false; });
+  scene.addEventListener("focusin", () => { enPause = true; });
+  scene.addEventListener("focusout", () => { enPause = false; });
+
+  scene.addEventListener("pointerdown", (e) => {
+    glissement = { x: e.clientX, angleDepart: angle };
+    cible = null;
+    scene.setPointerCapture(e.pointerId);
+  });
+  scene.addEventListener("pointermove", (e) => {
+    if (!glissement) return;
+    angle = glissement.angleDepart + (e.clientX - glissement.x) * 0.35;
+    appliquer();
+  });
+  const finGlissement = () => {
+    if (!glissement) return;
+    glissement = null;
+    cible = Math.round(angle / 60) * 60; /* se recale sur une image */
+  };
+  scene.addEventListener("pointerup", finGlissement);
+  scene.addEventListener("pointercancel", finGlissement);
+
+  const pas = (sens) => {
+    const baseAngle = cible !== null ? cible : Math.round(angle / 60) * 60;
+    cible = baseAngle + sens * 60;
+  };
+  const precedent = document.getElementById("tourniquet-precedent");
+  const suivant = document.getElementById("tourniquet-suivant");
+  if (precedent) precedent.addEventListener("click", () => pas(1));
+  if (suivant) suivant.addEventListener("click", () => pas(-1));
+});
