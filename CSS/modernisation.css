@@ -582,3 +582,17 @@ header {
     transition: none;
   }
 }
+
+/* Logo AV2O & Cie dans le header 120px : fond noir fondu (screen) */
+.brand-logo { margin: 0; line-height: 0; }
+.brand-logo img {
+  height: 112px;
+  width: auto;
+  max-width: 46vw;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 2px 10px rgba(0, 212, 255, 0.35));
+}
+@media (min-width: 768px) {
+  .brand-logo img { height: 116px; max-width: 220px; }
+}
