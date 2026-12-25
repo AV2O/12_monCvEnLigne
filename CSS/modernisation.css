@@ -705,10 +705,10 @@ header {
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 2.5s cubic-bezier(0.42, 0, 0.18, 1),
-    background-color 2.5s cubic-bezier(0.42, 0, 0.18, 1),
-    -webkit-backdrop-filter 2.5s cubic-bezier(0.42, 0, 0.18, 1),
-    backdrop-filter 2.5s cubic-bezier(0.42, 0, 0.18, 1);
+    opacity 1.9s cubic-bezier(0.42, 0, 0.18, 1),
+    background-color 1.9s cubic-bezier(0.42, 0, 0.18, 1),
+    -webkit-backdrop-filter 1.9s cubic-bezier(0.42, 0, 0.18, 1),
+    backdrop-filter 1.9s cubic-bezier(0.42, 0, 0.18, 1);
 }
 
 body.carrousel-zoom-actif .carrousel-voile {
@@ -718,38 +718,23 @@ body.carrousel-zoom-actif .carrousel-voile {
   backdrop-filter: blur(12px);
 }
 
+/* Vrai zoom : mise à l'échelle centrée (scale), aucune translation,
+   aucun glissement (pas d'animation de width/height/top/left).
+   Le facteur est calculé par le JS pour tenir dans le viewport
+   hors header, avec 55px en haut et en bas. */
 .hero-ecran-zone {
-  transition:
-    width 2.5s cubic-bezier(0.42, 0, 0.18, 1),
-    height 2.5s cubic-bezier(0.42, 0, 0.18, 1),
-    top 2.5s cubic-bezier(0.42, 0, 0.18, 1),
-    left 2.5s cubic-bezier(0.42, 0, 0.18, 1),
-    transform 2.5s cubic-bezier(0.42, 0, 0.18, 1);
+  transform-origin: center center;
+  transition: transform 1.9s cubic-bezier(0.42, 0, 0.18, 1);
 }
 
 body.carrousel-zoom-actif .hero-ecran-zone {
-  position: fixed;
+  position: relative;
   z-index: 900;
-  top: calc(120px + 55px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1200px, calc(100vw - 110px));
-  max-width: none;
-  height: calc(100dvh - 120px - 110px);
-  margin: 0;
+  transform: scale(var(--carrousel-zoom-echelle, 1.35));
 }
 
 body.carrousel-zoom-actif .ecran-pc {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
   transform: none !important;
-}
-
-body.carrousel-zoom-actif .ecran-affichage {
-  flex: 1;
-  aspect-ratio: auto;
-  min-height: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

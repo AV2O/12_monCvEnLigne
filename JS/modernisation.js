@@ -124,6 +124,16 @@ document.addEventListener("DOMContentLoaded", () => {
         survolOuFocus = true;
         arreterCarrousel();
         if (sourisFine.matches) {
+          // Facteur de zoom : tenir dans le viewport hors header (120px),
+          // 55px en haut et en bas, sans dépasser 1200px de large.
+          const cadre = zoneEcran.getBoundingClientRect();
+          const largeurMax = Math.min(1200, window.innerWidth - 110);
+          const hauteurMax = window.innerHeight - 120 - 110;
+          const echelle = Math.max(
+            1,
+            Math.min(largeurMax / cadre.width, hauteurMax / cadre.height)
+          );
+          zoneEcran.style.setProperty("--carrousel-zoom-echelle", echelle);
           document.body.classList.add("carrousel-zoom-actif");
           const ecranZoom = zoneEcran.querySelector(".ecran-pc");
           if (ecranZoom) ecranZoom.style.transform = "";
