@@ -718,19 +718,25 @@ body.carrousel-zoom-actif .carrousel-voile {
   backdrop-filter: blur(12px);
 }
 
-/* Vrai zoom : mise à l'échelle centrée (scale), aucune translation,
-   aucun glissement (pas d'animation de width/height/top/left).
-   Le facteur est calculé par le JS pour tenir dans le viewport
-   hors header, avec 55px en haut et en bas. */
+/* Vrai zoom centré à l'écran : le JS calcule le décalage exact entre
+   le centre du carrousel et le centre du viewport hors header, puis
+   translation + mise à l'échelle (scale) partent ensemble, même durée,
+   même courbe : le centre du carrousel arrive pile au centre de
+   l'écran, sans dérive à gauche ni glissement (pas d'animation de
+   width/height/top/left). Le facteur tient dans le viewport hors
+   header, avec 55px en haut et en bas. */
 .hero-ecran-zone {
   transform-origin: center center;
+  transform: translate(0, 0) scale(1);
   transition: transform 1.9s cubic-bezier(0.42, 0, 0.18, 1);
 }
 
 body.carrousel-zoom-actif .hero-ecran-zone {
   position: relative;
   z-index: 900;
-  transform: scale(var(--carrousel-zoom-echelle, 1.35));
+  transform:
+    translate(var(--carrousel-zoom-x, 0px), var(--carrousel-zoom-y, 0px))
+    scale(var(--carrousel-zoom-echelle, 1.35));
 }
 
 body.carrousel-zoom-actif .ecran-pc {

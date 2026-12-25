@@ -133,7 +133,24 @@ document.addEventListener("DOMContentLoaded", () => {
             1,
             Math.min(largeurMax / cadre.width, hauteurMax / cadre.height)
           );
+          // Centrage exact : décalage entre le centre du carrousel et
+          // le centre du viewport hors header (120px). La translation
+          // n'est pas multipliée par le scale (elle est appliquée
+          // avant dans le transform CSS, origine au centre), donc le
+          // centre zoomé tombe pile au centre de l'écran.
+          const centreEcranX = window.innerWidth / 2;
+          const centreEcranY = 120 + (window.innerHeight - 120) / 2;
+          const decalageX = centreEcranX - (cadre.left + cadre.width / 2);
+          const decalageY = centreEcranY - (cadre.top + cadre.height / 2);
           zoneEcran.style.setProperty("--carrousel-zoom-echelle", echelle);
+          zoneEcran.style.setProperty(
+            "--carrousel-zoom-x",
+            decalageX.toFixed(2) + "px"
+          );
+          zoneEcran.style.setProperty(
+            "--carrousel-zoom-y",
+            decalageY.toFixed(2) + "px"
+          );
           document.body.classList.add("carrousel-zoom-actif");
           const ecranZoom = zoneEcran.querySelector(".ecran-pc");
           if (ecranZoom) ecranZoom.style.transform = "";
