@@ -764,13 +764,33 @@ body.carrousel-zoom-actif .ecran-pc {
 @media (prefers-reduced-motion:reduce){.jeu-cible{animation:none}.btn-jeu{transition:none}}
 
 /* ===== GALERIE : TOURNIQUET 3D (six images, dos de carte visible) ===== */
+/* Entre le carrousel et le jeu : titre « Galerie » même taille et même
+   style que « À toi de jouer », remonté et dégagé des cartes. */
+.gallery-section {
+  position: relative;
+  padding-top: 3rem;
+  scroll-margin-top: 140px;
+}
+.gallery-section h2,
+.section-jeu h2 {
+  position: relative;
+  z-index: 2;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  text-align: center;
+  color: var(--titre1);
+  text-decoration: underline;
+  text-underline-offset: 10px;
+}
 .gallery-section .gallery-grid { display: none; }
 .tourniquet-scene {
   --tourniquet-rayon: 190px;
   --tourniquet-carte: min(48vw, 195px);
   position: relative;
   height: 320px;
-  margin: 1rem auto 0;
+  margin: 4.5rem auto 0;
   perspective: 1200px;
   overflow: visible;
   touch-action: pan-y;
