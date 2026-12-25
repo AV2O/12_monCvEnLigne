@@ -42,6 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
     indexSlide = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       slide.classList.toggle("slide-active", i === indexSlide);
+      slide.setAttribute("aria-hidden", i === indexSlide ? "false" : "true");
     });
     points.forEach((point, i) => {
       point.classList.toggle("point-actif", i === indexSlide);
@@ -75,7 +76,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     points.forEach((point, i) => {
-      point.addEventListener("click", () => afficherSlide(i));
+      point.addEventListener("click", () => {
+        afficherSlide(i);
+        // Relance le minuteur pour garder un rythme propre après un clic
+        arreterCarrousel();
+        demarrerCarrousel();
+      });
+    });
+
+    // Pause quand l'onglet est masqué, reprise au retour
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        arreterCarrousel();
+      } else {
+        demarrerCarrousel();
+      }
     });
   }
 
