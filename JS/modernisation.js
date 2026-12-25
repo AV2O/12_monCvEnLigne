@@ -37,18 +37,20 @@ document.addEventListener("DOMContentLoaded", () => {
   let indexSlide = 0;
   let minuteurCarrousel = null;
 
-  const videoSlide = document.querySelector(".ecran-video");
+  const videosSlides = document.querySelectorAll(".ecran-video");
   let survolOuFocus = false;
 
+  const slideVideoActive = () =>
+    slides[indexSlide] && slides[indexSlide].querySelector(".ecran-video");
   const gererVideo = () => {
-    if (!videoSlide) return;
-    const slideVideoActive =
-      slides[indexSlide] && slides[indexSlide].contains(videoSlide);
-    if (slideVideoActive && !survolOuFocus && !mouvementReduit && !document.hidden) {
-      videoSlide.play().catch(() => {});
-    } else {
-      videoSlide.pause();
-    }
+    videosSlides.forEach((video) => {
+      const active = slides[indexSlide] && slides[indexSlide].contains(video);
+      if (active && !survolOuFocus && !mouvementReduit && !document.hidden) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
   };
 
   const afficherSlide = (index) => {
@@ -69,11 +71,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // La slide vidéo CaptainHook reste affichée le temps de la regarder :
     // pas d'avance automatique pendant qu'elle est active, les points
     // permettent de passer aux autres projets.
-    if (videoSlide && slides[indexSlide] && slides[indexSlide].contains(videoSlide)) return;
+    if (slideVideoActive()) return;
     minuteurCarrousel = setInterval(() => {
       afficherSlide(indexSlide + 1);
       // Arrivé sur la slide vidéo : on arrête l'avance automatique
-      if (videoSlide && slides[indexSlide] && slides[indexSlide].contains(videoSlide)) {
+      if (slideVideoActive()) {
         arreterCarrousel();
       }
     }, 3800);
@@ -84,9 +86,11 @@ document.addEventListener("DOMContentLoaded", () => {
     minuteurCarrousel = null;
   };
 
-  if (videoSlide && mouvementReduit) {
-    videoSlide.removeAttribute("autoplay");
-    videoSlide.pause();
+  if (mouvementReduit) {
+    videosSlides.forEach((video) => {
+      video.removeAttribute("autoplay");
+      video.pause();
+    });
   }
 
   if (slides.length > 0) {
