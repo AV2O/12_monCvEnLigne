@@ -749,3 +749,16 @@ body.carrousel-zoom-actif .ecran-pc {
     transition: none;
   }
 }
+
+/* ===== JEU : ATTRAPE LA COURONNE ===== */
+.jeu-hud{position:absolute;inset:0 0 auto 0;z-index:3;display:flex;justify-content:space-between;gap:.5rem;padding:.8rem 1rem;font-size:.9rem;color:#dff8ff;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent);pointer-events:none}
+.jeu-hud strong{color:var(--titre1);font-size:1.1rem}
+.jeu-cible{position:absolute;z-index:2;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:2px solid var(--titre1);background:radial-gradient(circle,rgba(0,212,255,.35),rgba(0,40,60,.9));color:#bffcff;box-shadow:0 0 28px rgba(0,212,255,.75);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:14px;animation:jeu-pulse .7s ease-in-out infinite alternate}
+.jeu-cible svg{width:100%;height:100%;display:block;pointer-events:none}
+.jeu-cible:active{transform:scale(.92)}
+@keyframes jeu-pulse{from{box-shadow:0 0 14px rgba(0,212,255,.45)}to{box-shadow:0 0 36px rgba(0,212,255,.95)}}
+.jeu-overlay{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:2rem 1.4rem;text-align:center}
+.jeu-overlay[hidden]{display:none}
+.btn-jeu{cursor:pointer;opacity:1;transition:transform .2s ease,background .2s ease}
+.btn-jeu:hover,.btn-jeu:focus-visible{background:rgba(0,212,255,.22);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.jeu-cible{animation:none}.btn-jeu{transition:none}}
