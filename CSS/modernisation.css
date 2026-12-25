@@ -699,20 +699,32 @@ header {
   position: fixed;
   inset: 0;
   z-index: 800;
-  background: rgba(0, 0, 0, 0.55);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  transition:
+    opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-backdrop-filter 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 1.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.carrousel-zoom-actif .carrousel-voile {
   opacity: 1;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .hero-ecran-zone {
-  transition: width 0.35s ease, height 0.35s ease, top 0.35s ease, left 0.35s ease;
+  transition:
+    width 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    height 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    top 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    left 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.carrousel-zoom-actif .hero-ecran-zone {
