@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function finir() {
     enJeu = false;
+    zone.classList.remove("jeu-en-cours");
     clearInterval(minuteur);
     cible.hidden = true;
     if (score > record) {
@@ -45,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function demarrer() {
     score = 0; combo = 0; temps = 30; enJeu = true;
+    zone.classList.add("jeu-en-cours");
     scoreEl.textContent = score;
     tempsEl.textContent = temps;
     overlay.hidden = true;

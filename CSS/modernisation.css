@@ -750,6 +750,29 @@ body.carrousel-zoom-actif .ecran-pc {
   }
 }
 
+/* ===== JEU : FOND D'ÉCRAN AVANT DE JOUER ===== */
+/* Couronne en filigrane au centre + petites pastilles cyan qui se
+   baladent partout ; le fond s'atténue quand le jeu démarre. */
+.jeu-fond{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;opacity:1;transition:opacity 1.2s ease}
+.jeu-slot.jeu-en-cours .jeu-fond{opacity:.12}
+.jeu-fond-couronne{position:absolute;left:50%;top:52%;width:min(62%,340px);transform:translate(-50%,-50%);color:rgba(0,212,255,.16);filter:drop-shadow(0 0 26px rgba(0,212,255,.35));animation:jeu-fond-flotte 7s ease-in-out infinite alternate}
+@keyframes jeu-fond-flotte{from{transform:translate(-50%,-53%) scale(1)}to{transform:translate(-50%,-47%) scale(1.05)}}
+.jeu-fond .jeu-pastille{display:block;position:absolute;width:10px;height:10px;margin:0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9fbff,#00d4ff 55%,rgba(0,90,130,.25));box-shadow:0 0 14px rgba(0,212,255,.8);opacity:.75;animation:jeu-pastille-balade 9s ease-in-out infinite alternate}
+.jeu-pastille:nth-child(2){left:8%;top:18%;animation-duration:8s}
+.jeu-pastille:nth-child(3){left:18%;top:72%;width:7px;height:7px;animation-duration:11s;animation-delay:-3s}
+.jeu-pastille:nth-child(4){left:28%;top:30%;width:6px;height:6px;animation-duration:7s;animation-delay:-2s}
+.jeu-pastille:nth-child(5){left:38%;top:82%;animation-duration:10s;animation-delay:-5s}
+.jeu-pastille:nth-child(6){left:48%;top:14%;width:7px;height:7px;animation-duration:9s;animation-delay:-1s}
+.jeu-pastille:nth-child(7){left:58%;top:66%;width:12px;height:12px;animation-duration:12s;animation-delay:-6s}
+.jeu-pastille:nth-child(8){left:66%;top:24%;width:6px;height:6px;animation-duration:8.5s;animation-delay:-4s}
+.jeu-pastille:nth-child(9){left:74%;top:78%;animation-duration:10.5s;animation-delay:-2.5s}
+.jeu-pastille:nth-child(10){left:84%;top:38%;width:8px;height:8px;animation-duration:7.5s;animation-delay:-1.5s}
+.jeu-pastille:nth-child(11){left:90%;top:70%;width:6px;height:6px;animation-duration:11.5s;animation-delay:-7s}
+.jeu-pastille:nth-child(12){left:12%;top:46%;width:8px;height:8px;animation-duration:9.5s;animation-delay:-4.5s}
+.jeu-pastille:nth-child(13){left:92%;top:12%;width:7px;height:7px;animation-duration:8.8s;animation-delay:-3.5s}
+@keyframes jeu-pastille-balade{0%{transform:translate(0,0)}33%{transform:translate(26px,-34px)}66%{transform:translate(-20px,22px)}100%{transform:translate(14px,-12px)}}
+@media (prefers-reduced-motion:reduce){.jeu-fond,.jeu-fond-couronne,.jeu-fond .jeu-pastille{animation:none;transition:none}}
+
 /* ===== JEU : ATTRAPE LA COURONNE ===== */
 .jeu-hud{position:absolute;inset:0 0 auto 0;z-index:3;display:flex;justify-content:space-between;gap:.5rem;padding:.8rem 1rem;font-size:.9rem;color:#dff8ff;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent);pointer-events:none}
 .jeu-hud strong{color:var(--titre1);font-size:1.1rem}
