@@ -585,15 +585,15 @@ header {
   }
 }
 
-/* Logo transparent AV2O & Cie, couronne à côté du texte, header 120px */
-.brand-logo { margin: 0; line-height: 0; }
+/* Logo header : couronne + AV2O & Cie centré, AV2O un peu plus petit que la couronne, rien de coupé, header 120px */
+.brand-logo { margin: 0; line-height: 0; display: flex; align-items: center; justify-content: center; }
 .brand-logo img {
-  height: auto;
-  width: min(340px, 68vw);
-  max-height: 112px;
+  height: 100px;
+  width: auto;
+  max-width: 72vw;
   object-fit: contain;
   filter: drop-shadow(0 2px 10px rgba(0, 212, 255, 0.35));
 }
 @media (min-width: 768px) {
-  .brand-logo img { width: 460px; max-height: 116px; }
+  .brand-logo img { height: 108px; max-width: 520px; }
 }
