@@ -33,7 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ===== Carrousel de l'écran de PC ===== */
   const slides = document.querySelectorAll(".ecran-slide");
   const points = document.querySelectorAll(".ecran-nav-point");
-  const adresse = document.querySelector(".ecran-adresse");
   const zoneEcran = document.querySelector(".hero-ecran-zone");
   let indexSlide = 0;
   let minuteurCarrousel = null;
@@ -48,9 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
       point.classList.toggle("point-actif", i === indexSlide);
       point.setAttribute("aria-current", i === indexSlide ? "true" : "false");
     });
-    if (adresse && slides[indexSlide]) {
-      adresse.textContent = slides[indexSlide].dataset.adresse || "";
-    }
   };
 
   const demarrerCarrousel = () => {
