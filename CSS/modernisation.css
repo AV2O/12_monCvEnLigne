@@ -235,7 +235,7 @@
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
-  padding: 2.8rem 1.8rem;
+  padding: 0;
   box-sizing: border-box;
   perspective: 1200px;
 }
@@ -396,66 +396,6 @@
   box-shadow: 0 0 10px rgba(0, 212, 255, 0.7);
 }
 
-/* Badges flottants autour de l'écran */
-.badge-flottant {
-  position: absolute;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-  height: 3.8rem;
-  padding: 0 1.4rem;
-  line-height: 1;
-  white-space: nowrap;
-  border-radius: 999px;
-  background: rgba(10, 10, 10, 0.88);
-  border: 1px solid rgba(0, 212, 255, 0.45);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-  color: var(--texte);
-  font-size: var(--fs-small);
-  font-weight: 700;
-  animation: flottement 5s ease-in-out infinite;
-}
-
-.badge-flottant img {
-  flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-  display: block;
-}
-
-.badge-flottant span {
-  display: block;
-  line-height: 1;
-}
-
-/* Positions contenues dans la zone de l'écran : aucun débordement,
-   même sur petit mobile (360px). Le padding de .hero-ecran-zone
-   réserve la place des badges autour de l'écran. */
-.badge-php {
-  top: 0.8rem;
-  left: 0;
-}
-
-.badge-laravel {
-  top: 44%;
-  right: 0;
-  animation-delay: 1.2s;
-}
-
-.badge-docker {
-  bottom: 0.8rem;
-  left: 0;
-  animation-delay: 2.4s;
-}
-
-@keyframes flottement {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
 /* ==========================================================================
    RÉVÉLATIONS AU SCROLL (classes ajoutées par JS/modernisation.js)
    Sans JavaScript, rien n'est masqué : le contenu reste visible.
@@ -531,10 +471,6 @@
 
   .hero-badge {
     display: inline-block;
-  }
-
-  .hero-ecran-zone {
-    padding: 3.2rem 2.4rem;
   }
 
   /* Compétences : 3 tuiles par ligne sur tablette */
@@ -614,10 +550,6 @@
   .brand-nom {
     animation: none;
     background-position: 50% 0;
-  }
-
-  .badge-flottant {
-    animation: none;
   }
 
   .hero-mot,
